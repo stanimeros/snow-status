@@ -80,17 +80,32 @@ async function stateOf(env, centreId) {
   return row ? JSON.parse(row.data) : null;
 }
 
+/** Days to keep IPs and browsers of saves, and wrong passcode attempts. */
+const KEEP_DAYS = 90;
+
+/**
+ * Who sent a request, for the logs.
+ * @param {Request} request
+ * @return {{ip: string, country: string|null, ua: string|null}}
+ */
+const who = (request) => ({
+  ip: request.headers.get("cf-connecting-ip") || "local",
+  country: request.cf?.country || null,
+  ua: (request.headers.get("user-agent") || "").slice(0, 300) || null,
+});
+
 /**
  * Form calls: {code} checks a passcode and returns the centre's current
  * values; {code, report} also saves. Every call counts against the IP's
  * limit, so a code can't be guessed.
  * @param {Request} request
  * @param {Object} env
+ * @param {ExecutionContext} ctx
  * @param {Object} centre
  * @return {Promise<Response>}
  */
-async function formApi(request, env, centre) {
-  const ip = request.headers.get("cf-connecting-ip") || "local";
+async function formApi(request, env, ctx, centre) {
+  const {ip, country, ua} = who(request);
   const {success} = await env.FORM_LIMIT.limit({key: ip});
   if (!success) return json({error: "too-many"}, 429);
   let body;
@@ -100,7 +115,11 @@ async function formApi(request, env, centre) {
     return json({error: "bad-request"}, 400);
   }
   const passcode = await passcodeOf(centre.id, body?.code);
-  if (!passcode) return json({error: "code"}, 403);
+  if (!passcode) {
+    ctx.waitUntil(env.DB.prepare("INSERT INTO failed (centre, at, ip, country, ua) VALUES (?, ?, ?, ?, ?)")
+        .bind(centre.id, new Date().toISOString(), ip, country, ua).run());
+    return json({error: "code"}, 403);
+  }
   if (body.report === undefined) {
     return json({centre: publicCentre(centre, await stateOf(env, centre.id))});
   }
@@ -113,8 +132,8 @@ async function formApi(request, env, centre) {
         "INSERT INTO status (centre, data, updated_at) VALUES (?1, ?2, ?3) " +
         "ON CONFLICT(centre) DO UPDATE SET data = ?2, updated_at = ?3",
     ).bind(centre.id, JSON.stringify(next), now),
-    env.DB.prepare("INSERT INTO log (centre, passcode, at, report) VALUES (?, ?, ?, ?)")
-        .bind(centre.id, passcode.id, now, JSON.stringify(report)),
+    env.DB.prepare("INSERT INTO log (centre, passcode, at, report, ip, country, ua) VALUES (?, ?, ?, ?, ?, ?, ?)")
+        .bind(centre.id, passcode.id, now, JSON.stringify(report), ip, country, ua),
   ]);
   return json({centre: publicCentre(centre, next)});
 }
@@ -123,14 +142,20 @@ async function formApi(request, env, centre) {
  * The read API, for platforms with a key.
  * @param {Request} request
  * @param {Object} env
+ * @param {ExecutionContext} ctx
  * @param {string|null} centreId - null for every centre
  * @return {Promise<Response>}
  */
-async function readApi(request, env, centreId) {
+async function readApi(request, env, ctx, centreId) {
   const key = await apiKeyOf(request);
   if (!key) return json({error: "unauthorized"}, 401, {"www-authenticate": "Bearer"});
   const {success} = await env.API_LIMIT.limit({key: key.id});
   if (!success) return json({error: "too-many"}, 429);
+  const now = new Date().toISOString();
+  ctx.waitUntil(env.DB.prepare(
+      "INSERT INTO api_usage (key, day, requests, last_at) VALUES (?1, ?2, 1, ?3) " +
+      "ON CONFLICT(key, day) DO UPDATE SET requests = requests + 1, last_at = ?3",
+  ).bind(key.id, now.slice(0, 10), now).run());
   let body;
   if (centreId) {
     const centre = byId.get(centreId);
@@ -152,9 +177,10 @@ export default {
   /**
    * @param {Request} request
    * @param {Object} env
+   * @param {ExecutionContext} ctx
    * @return {Promise<Response>}
    */
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
     const method = request.method;
@@ -170,14 +196,14 @@ export default {
         },
       });
     }
-    if (path === "/v1/centres" && method === "GET") return readApi(request, env, null);
+    if (path === "/v1/centres" && method === "GET") return readApi(request, env, ctx, null);
     const one = /^\/v1\/centres\/([a-z0-9-]+)$/.exec(path);
-    if (one && method === "GET") return readApi(request, env, one[1]);
+    if (one && method === "GET") return readApi(request, env, ctx, one[1]);
 
     const form = /^\/api\/([a-z0-9-]+)$/.exec(path);
     if (form && method === "POST") {
       const centre = byId.get(form[1]);
-      return centre ? formApi(request, env, centre) : json({error: "not-found"}, 404);
+      return centre ? formApi(request, env, ctx, centre) : json({error: "not-found"}, 404);
     }
 
     if (method !== "GET" && method !== "HEAD") return json({error: "method"}, 405);
@@ -186,5 +212,19 @@ export default {
     const page = /^\/([a-z0-9-]+)$/.exec(path);
     if (page && byId.has(page[1])) return html(centrePage(byId.get(page[1])));
     return html(notFoundPage(), 404);
+  },
+
+  /**
+   * Daily: forgets IPs and browsers of old saves (the saves stay) and old
+   * wrong passcode attempts.
+   * @param {ScheduledController} controller
+   * @param {Object} env
+   */
+  async scheduled(controller, env) {
+    const before = new Date(Date.now() - KEEP_DAYS * 864e5).toISOString();
+    await env.DB.batch([
+      env.DB.prepare("UPDATE log SET ip = NULL, country = NULL, ua = NULL WHERE at < ? AND ip IS NOT NULL").bind(before),
+      env.DB.prepare("DELETE FROM failed WHERE at < ?").bind(before),
+    ]);
   },
 };

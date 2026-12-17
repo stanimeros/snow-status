@@ -10,7 +10,8 @@
     "migrate": "wrangler d1 migrations apply snow-status --remote",
     "passcode": "node scripts/access.js passcode",
     "key": "node scripts/access.js key",
-    "revoke": "node scripts/access.js revoke"
+    "revoke": "node scripts/access.js revoke",
+    "logs": "node scripts/logs.js"
   },
   "devDependencies": {
     "wrangler": "^4.175.0"

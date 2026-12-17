@@ -12,6 +12,14 @@ database_name = "snow-status"
 database_id = "8a3f8aa0-2dd3-49f5-84f0-3b797901d9e1"
 migrations_dir = "migrations"
 
+# Daily cleanup of IPs older than 90 days (see scheduled() in src/index.js).
+[triggers]
+crons = ["0 3 * * *"]
+
+# Workers Logs: every request, visible in the Cloudflare dashboard for a few days.
+[observability]
+enabled = true
+
 # Form: every call (code check or save) per IP; 40-bit codes can't be guessed at this rate.
 [[ratelimits]]
 name = "FORM_LIMIT"

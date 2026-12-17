@@ -165,7 +165,7 @@ async function readApi(request, env, ctx, centreId) {
   const key = await apiKeyOf(request);
   if (!key) return json({error: "unauthorized"}, 401, {"www-authenticate": "Bearer"});
   const {success} = await env.API_LIMIT.limit({key: key.id});
-  if (!success) return json({error: "too-many"}, 429);
+  if (!success) return json({error: "too-many"}, 429, {"retry-after": "60"});
   const now = new Date().toISOString();
   ctx.waitUntil(env.DB.prepare(
       "INSERT INTO api_usage (key, day, requests, last_at) VALUES (?1, ?2, 1, ?3) " +

@@ -14,6 +14,8 @@ GET https://status.ski-greece.gr/v1/centres/{id}
 Authorization: Bearer <key>
 ```
 
+Poll every 5 minutes (limit: 1 request per minute per key).
+
 Format: [status.ski-greece.gr/docs](https://status.ski-greece.gr/docs)
 
 ## Development

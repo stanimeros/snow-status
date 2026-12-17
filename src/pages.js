@@ -387,7 +387,7 @@ export function docsPage(origin) {
 <pre>GET ${esc(origin)}/v1/centres
 GET ${esc(origin)}/v1/centres/{id}
 Authorization: Bearer &lt;key&gt;</pre>
-<p class="muted">60 requests/minute per key. <code>If-None-Match</code> with the last <code>ETag</code> returns <code>304</code> if unchanged. Server-side only.</p>
+<p class="muted">Poll every 5 minutes; at most 1 request per minute per key. Use <code>/v1/centres</code> for all centres in one request. <code>If-None-Match</code> with the last <code>ETag</code> returns <code>304</code> if unchanged. Server-side only: cache the response on your server.</p>
 
 <h2>Response</h2>
 <p class="muted"><code>/v1/centres</code> returns <code>{"centres": [...]}</code>. <code>changedAt</code>: when the value last changed. <code>updatedAt</code>: the centre's last save.</p>

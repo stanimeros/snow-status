@@ -17,6 +17,12 @@ import CENTRES from "./centres.json";
 import ACCESS from "./access.json";
 import {applyReport, cleanReport, normalizeCode, publicCentre, sha256} from "./logic.js";
 import {centrePage, docsPage, homePage, notFoundPage} from "./pages.js";
+import LOGO from "./assets/logo-mark.png";
+import FAVICON from "./assets/favicon-32.png";
+import TOUCH_ICON from "./assets/apple-touch-icon.png";
+
+/** Ski Greece images, the same files as the ski-greece website. */
+const IMAGES = {"/logo-mark.png": LOGO, "/favicon-32.png": FAVICON, "/apple-touch-icon.png": TOUCH_ICON};
 
 const byId = new Map(CENTRES.map((c) => [c.id, c]));
 
@@ -220,6 +226,9 @@ export default {
     }
 
     if (method !== "GET" && method !== "HEAD") return json({error: "method"}, 405);
+    if (IMAGES[path]) {
+      return new Response(IMAGES[path], {headers: {"content-type": "image/png", "cache-control": "public, max-age=86400"}});
+    }
     if (path === "/") return html(homePage(CENTRES));
     if (path === "/docs") return html(docsPage(url.origin));
     const page = /^\/([a-z0-9-]+)$/.exec(path);

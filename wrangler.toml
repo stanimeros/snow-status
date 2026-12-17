@@ -1,5 +1,8 @@
 name = "snow-status"
 main = "src/index.js"
+
+# Logo and icons are bundled as bytes.
+rules = [{ type = "Data", globs = ["**/*.png"] }]
 compatibility_date = "2026-11-01"
 workers_dev = false
 routes = [

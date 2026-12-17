@@ -15,7 +15,7 @@ Free. [status.ski-greece.gr](https://status.ski-greece.gr)
 
 ## Get access
 
-Free. To ask for a centre passcode or an API key, [open an issue](https://github.com/stanimeros/snow-status/issues/new) with the centre or the app, or email **info@ski-greece.gr**. Passcodes and keys are always sent privately, never in the issue.
+Free. To ask for a centre passcode or an API key, email **info@ski-greece.gr** with the centre or the platform, and for a key, how the data will be shown. Passcodes and keys are sent only by email.
 
 Bugs, missing lifts or slopes, ideas: [issues](https://github.com/stanimeros/snow-status/issues).
 
@@ -32,17 +32,8 @@ Format: [status.ski-greece.gr/docs](https://status.ski-greece.gr/docs)
 
 ## Why open source
 
-Anyone can check what the service does with the data: what a centre can send, how it is validated, what is logged and for how long (IP addresses and browsers of saves and wrong passcodes, deleted after 90 days). Passcodes and keys are stored only as hashes and are not in this repository.
+So anyone can see exactly what the service does with the data: what a centre can send, how it is checked, what is logged and for how long (IP addresses and browsers of saves and wrong passcodes, deleted after 90 days). Passcodes and keys are stored only as hashes and are not in this repository.
 
-## Development
+## License
 
-Cloudflare Worker + D1.
-
-```sh
-npm install
-npm run migrate:local
-npm run dev
-npm test
-```
-
-Centres, lifts, slopes and each centre's optional `services`: `src/centres.json`. Passcodes and keys: `npm run passcode | key | revoke`, stored in `src/access.json` and `.secrets/` (not in git). Changes apply on `npm run deploy`.
+[MIT](LICENSE)

@@ -317,7 +317,7 @@ Authorization: Bearer &lt;key&gt;</pre>
 <p class="muted">60 requests/minute per key. <code>If-None-Match</code> with the last <code>ETag</code> returns <code>304</code> if unchanged. Server-side only.</p>
 
 <h2>Response</h2>
-<p class="muted"><code>/v1/centres</code> returns <code>{"centres": [...]}</code>. <code>changedAt</code>: when the value last changed. <code>updatedAt</code>: the centre's last save. <code>null</code>: not set yet.</p>
+<p class="muted"><code>/v1/centres</code> returns <code>{"centres": [...]}</code>. <code>changedAt</code>: when the value last changed. <code>updatedAt</code>: the centre's last save.</p>
 <ul>
 <li><code>centre.status</code>: <code>open</code> | <code>closed</code></li>
 <li><code>road.status</code>: <code>open</code> | <code>chains</code> | <code>closed</code></li>

@@ -95,6 +95,20 @@ const who = (request) => ({
 });
 
 /**
+ * Forgets IPs and browsers of old saves (the saves stay) and old wrong
+ * passcode attempts. Runs with every form call, so it needs no schedule.
+ * @param {Object} env
+ * @return {Promise<void>}
+ */
+async function forgetOld(env) {
+  const before = new Date(Date.now() - KEEP_DAYS * 864e5).toISOString();
+  await env.DB.batch([
+    env.DB.prepare("UPDATE log SET ip = NULL, country = NULL, ua = NULL WHERE at < ? AND ip IS NOT NULL").bind(before),
+    env.DB.prepare("DELETE FROM failed WHERE at < ?").bind(before),
+  ]);
+}
+
+/**
  * Form calls: {code} checks a passcode and returns the centre's current
  * values; {code, report} also saves. Every call counts against the IP's
  * limit, so a code can't be guessed.
@@ -108,6 +122,7 @@ async function formApi(request, env, ctx, centre) {
   const {ip, country, ua} = who(request);
   const {success} = await env.FORM_LIMIT.limit({key: ip});
   if (!success) return json({error: "too-many"}, 429);
+  ctx.waitUntil(forgetOld(env));
   let body;
   try {
     body = await request.json();
@@ -212,19 +227,5 @@ export default {
     const page = /^\/([a-z0-9-]+)$/.exec(path);
     if (page && byId.has(page[1])) return html(centrePage(byId.get(page[1])));
     return html(notFoundPage(), 404);
-  },
-
-  /**
-   * Daily: forgets IPs and browsers of old saves (the saves stay) and old
-   * wrong passcode attempts.
-   * @param {ScheduledController} controller
-   * @param {Object} env
-   */
-  async scheduled(controller, env) {
-    const before = new Date(Date.now() - KEEP_DAYS * 864e5).toISOString();
-    await env.DB.batch([
-      env.DB.prepare("UPDATE log SET ip = NULL, country = NULL, ua = NULL WHERE at < ? AND ip IS NOT NULL").bind(before),
-      env.DB.prepare("DELETE FROM failed WHERE at < ?").bind(before),
-    ]);
   },
 };

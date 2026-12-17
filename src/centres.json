@@ -1,0 +1,2413 @@
+[
+  {
+    "id": "3-5-pigadia",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο 3-5 Πηγάδια",
+      "en": "3-5 Pigadia Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "chairlift",
+        "name": {
+          "el": "Καρέκλα",
+          "en": "Chairlift"
+        }
+      },
+      {
+        "id": "drag-lift-1",
+        "name": {
+          "el": "Συρόμενος 1",
+          "en": "Drag Lift 1"
+        }
+      },
+      {
+        "id": "drag-lift-2",
+        "name": {
+          "el": "Συρόμενος 2",
+          "en": "Drag Lift 2"
+        }
+      },
+      {
+        "id": "drag-lift-3",
+        "name": {
+          "el": "Συρόμενος 3",
+          "en": "Drag Lift 3"
+        }
+      },
+      {
+        "id": "drag-lift-4",
+        "name": {
+          "el": "Συρόμενος 4",
+          "en": "Drag Lift 4"
+        }
+      },
+      {
+        "id": "magic-carpet-1",
+        "name": {
+          "el": "Μαγικό Χαλί 1",
+          "en": "Magic Carpet 1"
+        }
+      },
+      {
+        "id": "magic-carpet-2",
+        "name": {
+          "el": "Μαγικό Χαλί 2",
+          "en": "Magic Carpet 2"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "paradise-2",
+        "name": {
+          "el": "Παράδεισος 2",
+          "en": "Paradise 2"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "filippos-2",
+        "name": {
+          "el": "Φίλιππος 2",
+          "en": "Filippos 2"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "paradise-1",
+        "name": {
+          "el": "Παράδεισος 1",
+          "en": "Paradise 1"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "louki",
+        "name": {
+          "el": "Λούκι",
+          "en": "Louki"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "aristotelis-1",
+        "name": {
+          "el": "Αριστοτέλης 1",
+          "en": "Aristotelis 1"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "aristotelis-2",
+        "name": {
+          "el": "Αριστοτέλης 2",
+          "en": "Aristotelis 2"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "filippos-1",
+        "name": {
+          "el": "Φίλιππος 1",
+          "en": "Filippos 1"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "cross-country-trails",
+        "name": {
+          "el": "Διαδρομές Αντοχής",
+          "en": "Cross-Country Trails"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "beginners-slope",
+        "name": {
+          "el": "Αρχαρίων",
+          "en": "Beginners' Slope"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "anilio-metsovo",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Ανηλίου Μετσόβου",
+      "en": "Anilio Metsovo Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "alexandros",
+        "name": {
+          "el": "Αλέξανδρος",
+          "en": "Alexandros"
+        }
+      },
+      {
+        "id": "metsovo-1",
+        "name": {
+          "el": "Μέτσοβο 1",
+          "en": "Metsovo 1"
+        }
+      },
+      {
+        "id": "metsovo-2",
+        "name": {
+          "el": "Μέτσοβο 2",
+          "en": "Metsovo 2"
+        }
+      },
+      {
+        "id": "anilio",
+        "name": {
+          "el": "Ανήλιο",
+          "en": "Anilio"
+        }
+      },
+      {
+        "id": "covered-conveyor-belt",
+        "name": {
+          "el": "Σκεπαστός Κυλιόμενος Διάδρομος",
+          "en": "Covered Conveyor Belt"
+        }
+      },
+      {
+        "id": "beginners-drag-lift-1",
+        "name": {
+          "el": "Συρόμενος Αρχαρίων 1",
+          "en": "Beginners' Drag Lift 1"
+        }
+      },
+      {
+        "id": "beginners-drag-lift-2",
+        "name": {
+          "el": "Συρόμενος Αρχαρίων 2",
+          "en": "Beginners' Drag Lift 2"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "oenone",
+        "name": {
+          "el": "Οινώνη",
+          "en": "Oenone"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "echo",
+        "name": {
+          "el": "Ηχώ",
+          "en": "Echo"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "erato",
+        "name": {
+          "el": "Ερατώ",
+          "en": "Erato"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "avra",
+        "name": {
+          "el": "Αύρα",
+          "en": "Avra"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "daphne",
+        "name": {
+          "el": "Δάφνη",
+          "en": "Daphne"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "philyra",
+        "name": {
+          "el": "Φιλύρα",
+          "en": "Philyra"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "eurydice",
+        "name": {
+          "el": "Ευρυδίκη",
+          "en": "Eurydice"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "myrto",
+        "name": {
+          "el": "Μυρτώ",
+          "en": "Myrto"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "alcmene",
+        "name": {
+          "el": "Αλκμήνη",
+          "en": "Alcmene"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "sofia",
+        "name": {
+          "el": "Σοφία",
+          "en": "Sofia"
+        },
+        "difficulty": "red"
+      }
+    ]
+  },
+  {
+    "id": "vigla-pisoderi",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Βίγλας-Πισοδερίου",
+      "en": "Vigla-Pisoderi Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "upper-chairlift",
+        "name": {
+          "el": "Πάνω Καρέκλα",
+          "en": "Upper Chairlift"
+        }
+      },
+      {
+        "id": "lower-chairlift",
+        "name": {
+          "el": "Κάτω Καρέκλα",
+          "en": "Lower Chairlift"
+        }
+      },
+      {
+        "id": "ski-lift",
+        "name": {
+          "el": "Ski Lift",
+          "en": "Ski Lift"
+        }
+      },
+      {
+        "id": "baby-lift-1",
+        "name": {
+          "el": "Baby Lift 1",
+          "en": "Baby Lift 1"
+        }
+      },
+      {
+        "id": "baby-lift-2",
+        "name": {
+          "el": "Baby Lift 2",
+          "en": "Baby Lift 2"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "race-slope",
+        "name": {
+          "el": "Αγωνιστική",
+          "en": "Race Slope"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "hera",
+        "name": {
+          "el": "Ήρα",
+          "en": "Hera"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "dionysus",
+        "name": {
+          "el": "Διόνυσος",
+          "en": "Dionysus"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "oxia",
+        "name": {
+          "el": "Οξιά",
+          "en": "Oxia"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "hermes",
+        "name": {
+          "el": "Ερμής",
+          "en": "Hermes"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "artemis",
+        "name": {
+          "el": "Άρτεμις",
+          "en": "Artemis"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "rhea",
+        "name": {
+          "el": "Ρέα",
+          "en": "Rhea"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "heracles",
+        "name": {
+          "el": "Ηρακλής",
+          "en": "Heracles"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "cronus",
+        "name": {
+          "el": "Κρόνος",
+          "en": "Cronus"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "cross-country-trails",
+        "name": {
+          "el": "Δρόμοι Αντοχής",
+          "en": "Cross-Country Trails"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "vasilitsa",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Βασιλίτσας",
+      "en": "Vasilitsa Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "filippos",
+        "name": {
+          "el": "Φίλιππος",
+          "en": "Filippos"
+        }
+      },
+      {
+        "id": "m-alexandros",
+        "name": {
+          "el": "Μ. Αλέξανδρος",
+          "en": "M. Alexandros"
+        }
+      },
+      {
+        "id": "elimeia",
+        "name": {
+          "el": "Ελίμεια",
+          "en": "Elimeia"
+        }
+      },
+      {
+        "id": "migdanis",
+        "name": {
+          "el": "Μιγδάνης",
+          "en": "Migdanis"
+        }
+      },
+      {
+        "id": "tymfaia",
+        "name": {
+          "el": "Τυμφαία",
+          "en": "Tymfaia"
+        }
+      },
+      {
+        "id": "baby-lift",
+        "name": {
+          "el": "Baby Lift",
+          "en": "Baby Lift"
+        }
+      },
+      {
+        "id": "olympiada",
+        "name": {
+          "el": "Ολυμπιάδα",
+          "en": "Olympiada"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "strouga",
+        "name": {
+          "el": "Στρούγκα",
+          "en": "Strouga"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "galani",
+        "name": {
+          "el": "Γαλανή",
+          "en": "Galani"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "piges",
+        "name": {
+          "el": "Πηγές",
+          "en": "Piges"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "zeus",
+        "name": {
+          "el": "Δίας",
+          "en": "Zeus"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "limnes",
+        "name": {
+          "el": "Λίμνες",
+          "en": "Limnes"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "distrato",
+        "name": {
+          "el": "Δίστρατο",
+          "en": "Distrato"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "syndetiki",
+        "name": {
+          "el": "Συνδετική",
+          "en": "Syndetiki"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "elimeia-1",
+        "name": {
+          "el": "Ελίμεια 1",
+          "en": "Elimeia 1"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "elimeia-2",
+        "name": {
+          "el": "Ελίμεια 2",
+          "en": "Elimeia 2"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "dasos",
+        "name": {
+          "el": "Δάσος",
+          "en": "Dasos"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "dromos-elimeia",
+        "name": {
+          "el": "Δρόμος (Ελίμεια)",
+          "en": "Dromos (Elimeia)"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "migdanis",
+        "name": {
+          "el": "Μιγδάνης",
+          "en": "Migdanis"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "stratiotis",
+        "name": {
+          "el": "Στρατιώτης",
+          "en": "Stratiotis"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "samarina",
+        "name": {
+          "el": "Σαμαρίνα",
+          "en": "Samarina"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "dromos-filippos",
+        "name": {
+          "el": "Δρόμος (Φίλιππος)",
+          "en": "Dromos (Filippos)"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "baby-lift-1",
+        "name": {
+          "el": "Baby Lift 1",
+          "en": "Baby Lift 1"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "baby-lift-2",
+        "name": {
+          "el": "Baby Lift 2",
+          "en": "Baby Lift 2"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "velouchi",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Βελουχίου",
+      "en": "Velouchi Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "takis-flegas",
+        "name": {
+          "el": "Τάκης Φλέγκας",
+          "en": "Takis Flegas"
+        }
+      },
+      {
+        "id": "theseus",
+        "name": {
+          "el": "Θησέας",
+          "en": "Theseus"
+        }
+      },
+      {
+        "id": "anemos-1",
+        "name": {
+          "el": "Άνεμος 1",
+          "en": "Anemos 1"
+        }
+      },
+      {
+        "id": "anemos-2",
+        "name": {
+          "el": "Άνεμος 2",
+          "en": "Anemos 2"
+        }
+      },
+      {
+        "id": "iraklis-k-chouliaras",
+        "name": {
+          "el": "Ηρακλής Κ. Χουλιάρας",
+          "en": "Iraklis K. Chouliaras"
+        }
+      },
+      {
+        "id": "conveyor-belt",
+        "name": {
+          "el": "Ταινιοδιάδρομος",
+          "en": "Conveyor Belt"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "baby-lift",
+        "name": {
+          "el": "Baby Lift",
+          "en": "Baby Lift"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "takis-flegas",
+        "name": {
+          "el": "Τάκης Φλέγκας",
+          "en": "Takis Flegas"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "theseus",
+        "name": {
+          "el": "Θησέας",
+          "en": "Theseus"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "anemos-1a",
+        "name": {
+          "el": "Άνεμος 1α",
+          "en": "Anemos 1a"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "anemos-1b",
+        "name": {
+          "el": "Άνεμος 1β",
+          "en": "Anemos 1b"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "anemos-2a",
+        "name": {
+          "el": "Άνεμος 2α",
+          "en": "Anemos 2a"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "anemos-2b",
+        "name": {
+          "el": "Άνεμος 2β",
+          "en": "Anemos 2b"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "anemos-2c",
+        "name": {
+          "el": "Άνεμος 2γ",
+          "en": "Anemos 2c"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "iraklis-1a",
+        "name": {
+          "el": "Ηρακλής 1α",
+          "en": "Iraklis 1a"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "iraklis-1b",
+        "name": {
+          "el": "Ηρακλής 1β",
+          "en": "Iraklis 1b"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "iraklis-2",
+        "name": {
+          "el": "Ηρακλής 2",
+          "en": "Iraklis 2"
+        },
+        "difficulty": "red"
+      }
+    ]
+  },
+  {
+    "id": "vitsi",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Βιτσίου",
+      "en": "Vitsi Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "drag-lift",
+        "name": {
+          "el": "Συρόμενος",
+          "en": "Drag Lift"
+        }
+      },
+      {
+        "id": "baby-lift-1",
+        "name": {
+          "el": "Baby Lift 1",
+          "en": "Baby Lift 1"
+        }
+      },
+      {
+        "id": "baby-lift-2",
+        "name": {
+          "el": "Baby Lift 2",
+          "en": "Baby Lift 2"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "central-slope",
+        "name": {
+          "el": "Κεντρική πίστα",
+          "en": "Central Slope"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "beginners-slope",
+        "name": {
+          "el": "Πίστα αρχαρίων",
+          "en": "Beginners' Slope"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "arkouda",
+        "name": {
+          "el": "Αρκούδα",
+          "en": "Arkouda"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "voras-kaimaktsalan",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Βόρα-Καϊμάκτσαλαν",
+      "en": "Voras-Kaimaktsalan Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "baby-lift-1-and-2",
+        "name": {
+          "el": "Baby Lift 1 & 2",
+          "en": "Baby Lift 1 & 2"
+        }
+      },
+      {
+        "id": "meterizi",
+        "name": {
+          "el": "Μετερίζι",
+          "en": "Meterizi"
+        }
+      },
+      {
+        "id": "sarantovrysi-1",
+        "name": {
+          "el": "Σαραντόβρυση 1",
+          "en": "Sarantovrysi 1"
+        }
+      },
+      {
+        "id": "sarantovrysi-2",
+        "name": {
+          "el": "Σαραντόβρυση 2",
+          "en": "Sarantovrysi 2"
+        }
+      },
+      {
+        "id": "kremasi",
+        "name": {
+          "el": "Κρέμαση",
+          "en": "Kremasi"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "slope-7",
+        "name": {
+          "el": "Πίστα 7",
+          "en": "Slope 7"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "slope-8",
+        "name": {
+          "el": "Πίστα 8",
+          "en": "Slope 8"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "slope-r1",
+        "name": {
+          "el": "Πίστα R1",
+          "en": "Slope R1"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "slope-2",
+        "name": {
+          "el": "Πίστα 2",
+          "en": "Slope 2"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "slope-9",
+        "name": {
+          "el": "Πίστα 9",
+          "en": "Slope 9"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "slope-10",
+        "name": {
+          "el": "Πίστα 10",
+          "en": "Slope 10"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "slope-5",
+        "name": {
+          "el": "Πίστα 5",
+          "en": "Slope 5"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "slope-6",
+        "name": {
+          "el": "Πίστα 6",
+          "en": "Slope 6"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "slope-m1",
+        "name": {
+          "el": "Πίστα M1",
+          "en": "Slope M1"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "slope-k2",
+        "name": {
+          "el": "Πίστα K2",
+          "en": "Slope K2"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "slope-k1",
+        "name": {
+          "el": "Πίστα K1",
+          "en": "Slope K1"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "slope-b1",
+        "name": {
+          "el": "Πίστα B1",
+          "en": "Slope B1"
+        },
+        "difficulty": "blue"
+      }
+    ]
+  },
+  {
+    "id": "elatochori",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Ελατοχωρίου",
+      "en": "Elatochori Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "zeus",
+        "name": {
+          "el": "Δίας",
+          "en": "Zeus"
+        }
+      },
+      {
+        "id": "apollo",
+        "name": {
+          "el": "Απόλλων",
+          "en": "Apollo"
+        }
+      },
+      {
+        "id": "hermes",
+        "name": {
+          "el": "Ερμής",
+          "en": "Hermes"
+        }
+      },
+      {
+        "id": "baby-lift-1",
+        "name": {
+          "el": "Baby Lift 1",
+          "en": "Baby Lift 1"
+        }
+      },
+      {
+        "id": "baby-lift-2",
+        "name": {
+          "el": "Baby Lift 2",
+          "en": "Baby Lift 2"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "clio",
+        "name": {
+          "el": "Κλειώ",
+          "en": "Clio"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "erato",
+        "name": {
+          "el": "Ερατώ",
+          "en": "Erato"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "calliope",
+        "name": {
+          "el": "Καλλιόπη",
+          "en": "Calliope"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "polyhymnia",
+        "name": {
+          "el": "Πολύμνια",
+          "en": "Polyhymnia"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "urania",
+        "name": {
+          "el": "Ουρανία",
+          "en": "Urania"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "terpsichore",
+        "name": {
+          "el": "Τερψιχόρη",
+          "en": "Terpsichore"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "thalia-a",
+        "name": {
+          "el": "Θάλεια Α",
+          "en": "Thalia A"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "thalia-b",
+        "name": {
+          "el": "Θάλεια Β",
+          "en": "Thalia B"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "snowboard",
+        "name": {
+          "el": "Snowboard",
+          "en": "Snowboard"
+        },
+        "difficulty": "blue"
+      }
+    ]
+  },
+  {
+    "id": "ziria",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Ζήρειας",
+      "en": "Ziria Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "drag-lift",
+        "name": {
+          "el": "Συρόμενος",
+          "en": "Drag Lift"
+        }
+      },
+      {
+        "id": "baby-lift",
+        "name": {
+          "el": "Baby Lift",
+          "en": "Baby Lift"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "main-slope",
+        "name": {
+          "el": "Κύρια πίστα",
+          "en": "Main Slope"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "beginners-slope",
+        "name": {
+          "el": "Πίστα αρχαρίων",
+          "en": "Beginners' Slope"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "kalavryta",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Καλαβρύτων",
+      "en": "Kalavryta Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "achilles",
+        "name": {
+          "el": "Αχιλλέας",
+          "en": "Achilles"
+        }
+      },
+      {
+        "id": "styx",
+        "name": {
+          "el": "Στύγα",
+          "en": "Styx"
+        }
+      },
+      {
+        "id": "daphne",
+        "name": {
+          "el": "Δάφνη",
+          "en": "Daphne"
+        }
+      },
+      {
+        "id": "thetis",
+        "name": {
+          "el": "Θέτις",
+          "en": "Thetis"
+        }
+      },
+      {
+        "id": "artemis",
+        "name": {
+          "el": "Άρτεμις",
+          "en": "Artemis"
+        }
+      },
+      {
+        "id": "hermes",
+        "name": {
+          "el": "Ερμής",
+          "en": "Hermes"
+        }
+      },
+      {
+        "id": "heracles",
+        "name": {
+          "el": "Ηρακλής",
+          "en": "Heracles"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "antigone",
+        "name": {
+          "el": "Αντιγόνη",
+          "en": "Antigone"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "phoebe",
+        "name": {
+          "el": "Φοίβη",
+          "en": "Phoebe"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "nephele",
+        "name": {
+          "el": "Νεφέλη",
+          "en": "Nephele"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "ariadne",
+        "name": {
+          "el": "Αριάδνη",
+          "en": "Ariadne"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "eirene",
+        "name": {
+          "el": "Ειρήνη",
+          "en": "Eirene"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "electra",
+        "name": {
+          "el": "Ηλέκτρα",
+          "en": "Electra"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "alcestis",
+        "name": {
+          "el": "Άλκηστις",
+          "en": "Alcestis"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "danae",
+        "name": {
+          "el": "Δανάη",
+          "en": "Danae"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "phaedra",
+        "name": {
+          "el": "Φαίδρα",
+          "en": "Phaedra"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "ismene",
+        "name": {
+          "el": "Ισμήνη",
+          "en": "Ismene"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "callisto",
+        "name": {
+          "el": "Καλλιστώ",
+          "en": "Callisto"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "leto",
+        "name": {
+          "el": "Λητώ",
+          "en": "Leto"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "alcmene",
+        "name": {
+          "el": "Αλκμήνη",
+          "en": "Alcmene"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "harmonia",
+        "name": {
+          "el": "Αρμονία",
+          "en": "Harmonia"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "sledding",
+        "name": {
+          "el": "Ελκήθρων",
+          "en": "Sledding"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "lailias",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Λαϊλιά",
+      "en": "Lailias Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "drag-lift-1",
+        "name": {
+          "el": "Συρόμενος 1",
+          "en": "Drag Lift 1"
+        }
+      },
+      {
+        "id": "drag-lift-2",
+        "name": {
+          "el": "Συρόμενος 2",
+          "en": "Drag Lift 2"
+        }
+      },
+      {
+        "id": "baby-lift",
+        "name": {
+          "el": "Baby Lift",
+          "en": "Baby Lift"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "emmanouil-pappas",
+        "name": {
+          "el": "Εμμανουήλ Παπάς",
+          "en": "Emmanouil Pappas"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "beginners-slope",
+        "name": {
+          "el": "Πίστα αρχαρίων",
+          "en": "Beginners' Slope"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "cross-country-trails",
+        "name": {
+          "el": "Πίστα αντοχής",
+          "en": "Cross-Country Trails"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "mainalo",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Μαινάλου",
+      "en": "Mainalo Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "aetos",
+        "name": {
+          "el": "Αετός",
+          "en": "Aetos"
+        }
+      },
+      {
+        "id": "arktouros",
+        "name": {
+          "el": "Αρκτούρος",
+          "en": "Arktouros"
+        }
+      },
+      {
+        "id": "krios",
+        "name": {
+          "el": "Κριός",
+          "en": "Krios"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "north",
+        "name": {
+          "el": "Βορεινή",
+          "en": "North"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "tourist",
+        "name": {
+          "el": "Τουριστική",
+          "en": "Tourist"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "ring-road",
+        "name": {
+          "el": "Περιφερειακή",
+          "en": "Ring Road"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "polybius",
+        "name": {
+          "el": "Πολύβιος",
+          "en": "Polybius"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "east",
+        "name": {
+          "el": "Ανατολική",
+          "en": "East"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "arktouros",
+        "name": {
+          "el": "Αρκτούρος",
+          "en": "Arktouros"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "krios",
+        "name": {
+          "el": "Κριός",
+          "en": "Krios"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "parnassos",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Παρνασσού",
+      "en": "Parnassos Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "aphrodite",
+        "name": {
+          "el": "Αφροδίτη",
+          "en": "Aphrodite"
+        }
+      },
+      {
+        "id": "hera",
+        "name": {
+          "el": "Ήρα",
+          "en": "Hera"
+        }
+      },
+      {
+        "id": "bacchus",
+        "name": {
+          "el": "Βάκχος",
+          "en": "Bacchus"
+        }
+      },
+      {
+        "id": "hermes",
+        "name": {
+          "el": "Ερμής",
+          "en": "Hermes"
+        }
+      },
+      {
+        "id": "heniochus",
+        "name": {
+          "el": "Ηνίοχος",
+          "en": "Heniochus"
+        }
+      },
+      {
+        "id": "heracles",
+        "name": {
+          "el": "Ηρακλής",
+          "en": "Heracles"
+        }
+      },
+      {
+        "id": "aeolus",
+        "name": {
+          "el": "Αίολος",
+          "en": "Aeolus"
+        }
+      },
+      {
+        "id": "zeus",
+        "name": {
+          "el": "Δίας",
+          "en": "Zeus"
+        }
+      },
+      {
+        "id": "sahara",
+        "name": {
+          "el": "Σαχάρα",
+          "en": "Sahara"
+        }
+      },
+      {
+        "id": "pericles",
+        "name": {
+          "el": "Περικλής",
+          "en": "Pericles"
+        }
+      },
+      {
+        "id": "odysseus",
+        "name": {
+          "el": "Οδυσσέας",
+          "en": "Odysseus"
+        }
+      },
+      {
+        "id": "pan",
+        "name": {
+          "el": "Παν",
+          "en": "Pan"
+        }
+      },
+      {
+        "id": "pythia",
+        "name": {
+          "el": "Πυθία",
+          "en": "Pythia"
+        }
+      },
+      {
+        "id": "baby-1",
+        "name": {
+          "el": "Baby 1",
+          "en": "Baby 1"
+        }
+      },
+      {
+        "id": "baby-2",
+        "name": {
+          "el": "Baby 2",
+          "en": "Baby 2"
+        }
+      },
+      {
+        "id": "baby-3",
+        "name": {
+          "el": "Baby 3",
+          "en": "Baby 3"
+        }
+      },
+      {
+        "id": "baby-4",
+        "name": {
+          "el": "Baby 4",
+          "en": "Baby 4"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "aphrodite-a",
+        "name": {
+          "el": "Αφροδίτη Α",
+          "en": "Aphrodite A"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "baby-1",
+        "name": {
+          "el": "Baby 1",
+          "en": "Baby 1"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "baby-2",
+        "name": {
+          "el": "Baby 2",
+          "en": "Baby 2"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "baby-3",
+        "name": {
+          "el": "Baby 3",
+          "en": "Baby 3"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "baby-4",
+        "name": {
+          "el": "Baby 4",
+          "en": "Baby 4"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "bacchus",
+        "name": {
+          "el": "Βάκχος",
+          "en": "Bacchus"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "bacchus-a",
+        "name": {
+          "el": "Βάκχος Α",
+          "en": "Bacchus A"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "bacchus-b",
+        "name": {
+          "el": "Βάκχος Β",
+          "en": "Bacchus B"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "telemachus",
+        "name": {
+          "el": "Τηλέμαχος",
+          "en": "Telemachus"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "aeolus",
+        "name": {
+          "el": "Αίολος",
+          "en": "Aeolus"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "pericles",
+        "name": {
+          "el": "Περικλής",
+          "en": "Pericles"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "heniochus",
+        "name": {
+          "el": "Ηνίοχος",
+          "en": "Heniochus"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "hera-a",
+        "name": {
+          "el": "Ήρα Α",
+          "en": "Hera A"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "heracles",
+        "name": {
+          "el": "Ηρακλής",
+          "en": "Heracles"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "odysseus",
+        "name": {
+          "el": "Οδυσσέας",
+          "en": "Odysseus"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "pan",
+        "name": {
+          "el": "Παν",
+          "en": "Pan"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "hermes",
+        "name": {
+          "el": "Ερμής",
+          "en": "Hermes"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "deianira",
+        "name": {
+          "el": "Δηιάνειρα",
+          "en": "Deianira"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "zeus",
+        "name": {
+          "el": "Δίας",
+          "en": "Zeus"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "pythia",
+        "name": {
+          "el": "Πυθία",
+          "en": "Pythia"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "pythia-a",
+        "name": {
+          "el": "Πυθία Α",
+          "en": "Pythia A"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "artemis",
+        "name": {
+          "el": "Άρτεμις",
+          "en": "Artemis"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "sahara",
+        "name": {
+          "el": "Σαχάρα",
+          "en": "Sahara"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "aphrodite",
+        "name": {
+          "el": "Αφροδίτη",
+          "en": "Aphrodite"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "hera",
+        "name": {
+          "el": "Ήρα",
+          "en": "Hera"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "from-zeus-summit-to-kellaria",
+        "name": {
+          "el": "Από Κορυφή Δία προς Κελλάρια",
+          "en": "From Zeus Summit to Kellaria"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "peripheral",
+        "name": {
+          "el": "Περιφερειακή",
+          "en": "Peripheral"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "snow-park",
+        "name": {
+          "el": "Snow Park",
+          "en": "Snow Park"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pertouli",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Περτουλίου",
+      "en": "Pertouli Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "vasilis-tsitsanis",
+        "name": {
+          "el": "Βασίλης Τσιτσάνης",
+          "en": "Vasilis Tsitsanis"
+        }
+      },
+      {
+        "id": "tsintziras",
+        "name": {
+          "el": "Τσίντζιρας",
+          "en": "Tsintziras"
+        }
+      },
+      {
+        "id": "aithikos",
+        "name": {
+          "el": "Αίθηκος",
+          "en": "Aithikos"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "red",
+        "name": {
+          "el": "Κόκκινη",
+          "en": "Red"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "blue",
+        "name": {
+          "el": "Μπλε",
+          "en": "Blue"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "green",
+        "name": {
+          "el": "Πράσινη",
+          "en": "Green"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "pilio",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Πηλίου",
+      "en": "Pelion Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "pelion-1",
+        "name": {
+          "el": "Πήλιο 1",
+          "en": "Pelion 1"
+        }
+      },
+      {
+        "id": "pelion-2",
+        "name": {
+          "el": "Πήλιο 2",
+          "en": "Pelion 2"
+        }
+      },
+      {
+        "id": "pelion-3",
+        "name": {
+          "el": "Πήλιο 3",
+          "en": "Pelion 3"
+        }
+      },
+      {
+        "id": "panorama",
+        "name": {
+          "el": "Πανόραμα",
+          "en": "Panorama"
+        }
+      },
+      {
+        "id": "baby-lift",
+        "name": {
+          "el": "Baby Lift",
+          "en": "Baby Lift"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "pylones",
+        "name": {
+          "el": "Πυλώνες",
+          "en": "Pylones"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "falkonera",
+        "name": {
+          "el": "Φαλκονέρα",
+          "en": "Falkonera"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "thetis-2a",
+        "name": {
+          "el": "Θέτις 2α",
+          "en": "Thetis 2a"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "thetis-2b",
+        "name": {
+          "el": "Θέτις 2β",
+          "en": "Thetis 2b"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "jason",
+        "name": {
+          "el": "Ιάσων",
+          "en": "Jason"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "panorama",
+        "name": {
+          "el": "Πανόραμα",
+          "en": "Panorama"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "kentavron",
+        "name": {
+          "el": "Κενταύρων",
+          "en": "Kentavron"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "beginners-slope-6",
+        "name": {
+          "el": "Αρχαρίων 6",
+          "en": "Beginners' Slope 6"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "beginners-slope-6a",
+        "name": {
+          "el": "Αρχαρίων 6α",
+          "en": "Beginners' Slope 6a"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "cross-country-trails",
+        "name": {
+          "el": "Δρόμων Αντοχής",
+          "en": "Cross-Country Trails"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "seli",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Σελίου",
+      "en": "Seli Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "filippos",
+        "name": {
+          "el": "Φίλιππος",
+          "en": "Filippos"
+        }
+      },
+      {
+        "id": "alexandros",
+        "name": {
+          "el": "Αλέξανδρος",
+          "en": "Alexandros"
+        }
+      },
+      {
+        "id": "heracles",
+        "name": {
+          "el": "Ηρακλής",
+          "en": "Heracles"
+        }
+      },
+      {
+        "id": "ares",
+        "name": {
+          "el": "Άρης",
+          "en": "Ares"
+        }
+      },
+      {
+        "id": "zeus",
+        "name": {
+          "el": "Δίας",
+          "en": "Zeus"
+        }
+      },
+      {
+        "id": "amyntas",
+        "name": {
+          "el": "Αμύντας",
+          "en": "Amyntas"
+        }
+      },
+      {
+        "id": "jason",
+        "name": {
+          "el": "Ιάσων",
+          "en": "Jason"
+        }
+      },
+      {
+        "id": "orpheus",
+        "name": {
+          "el": "Ορφέας",
+          "en": "Orpheus"
+        }
+      },
+      {
+        "id": "hermes",
+        "name": {
+          "el": "Ερμής",
+          "en": "Hermes"
+        }
+      },
+      {
+        "id": "veris",
+        "name": {
+          "el": "Βέρης",
+          "en": "Veris"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "persephone",
+        "name": {
+          "el": "Περσεφόνη",
+          "en": "Persephone"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "olympiada",
+        "name": {
+          "el": "Ολυμπιάδα",
+          "en": "Olympiada"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "erato",
+        "name": {
+          "el": "Ερατώ",
+          "en": "Erato"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "muses",
+        "name": {
+          "el": "Μουσών",
+          "en": "Muses"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "athletic",
+        "name": {
+          "el": "Αθλητική",
+          "en": "Athletic"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "egnatia",
+        "name": {
+          "el": "Εγνατία",
+          "en": "Egnatia"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "hera",
+        "name": {
+          "el": "Ήρα",
+          "en": "Hera"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "artemis",
+        "name": {
+          "el": "Άρτεμις",
+          "en": "Artemis"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "eucleia",
+        "name": {
+          "el": "Εύκλεια",
+          "en": "Eucleia"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "red",
+        "name": {
+          "el": "Κόκκινη",
+          "en": "Red"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "iphigenia",
+        "name": {
+          "el": "Ιφιγένεια",
+          "en": "Iphigenia"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "electra",
+        "name": {
+          "el": "Ηλέκτρα",
+          "en": "Electra"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "daphne",
+        "name": {
+          "el": "Δάφνη",
+          "en": "Daphne"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "eurydice",
+        "name": {
+          "el": "Ευρυδίκη",
+          "en": "Eurydice"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "baby-piste-1",
+        "name": {
+          "el": "Baby Piste 1",
+          "en": "Baby Piste 1"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "baby-piste-2",
+        "name": {
+          "el": "Baby Piste 2",
+          "en": "Baby Piste 2"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "baby-piste-3",
+        "name": {
+          "el": "Baby Piste 3",
+          "en": "Baby Piste 3"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "baby-piste-4",
+        "name": {
+          "el": "Baby Piste 4",
+          "en": "Baby Piste 4"
+        },
+        "difficulty": "green"
+      }
+    ]
+  },
+  {
+    "id": "falakro",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Φαλακρού",
+      "en": "Falakro Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "zygantis",
+        "name": {
+          "el": "Ζυγάντης",
+          "en": "Zygantis"
+        }
+      },
+      {
+        "id": "disyron",
+        "name": {
+          "el": "Δίσυρον",
+          "en": "Disyron"
+        }
+      },
+      {
+        "id": "pappous",
+        "name": {
+          "el": "Παππούς",
+          "en": "Pappous"
+        }
+      },
+      {
+        "id": "p-mesta",
+        "name": {
+          "el": "Π. Μέστα",
+          "en": "P. Mesta"
+        }
+      },
+      {
+        "id": "kartalka",
+        "name": {
+          "el": "Καρτάλκα",
+          "en": "Kartalka"
+        }
+      },
+      {
+        "id": "kalliroi-baby-lift-1",
+        "name": {
+          "el": "Καλλιρόη Baby Lift 1",
+          "en": "Kalliroi Baby Lift 1"
+        }
+      },
+      {
+        "id": "isis-baby-lift-2",
+        "name": {
+          "el": "Ίσιδα Baby Lift 2",
+          "en": "Isis Baby Lift 2"
+        }
+      },
+      {
+        "id": "connecting-baby-lift-3",
+        "name": {
+          "el": "Συνδετικό Baby Lift 3",
+          "en": "Connecting Baby Lift 3"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "androcles",
+        "name": {
+          "el": "Ανδροκλής",
+          "en": "Androcles"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "lycurgus-2",
+        "name": {
+          "el": "Λυκούργος 2",
+          "en": "Lycurgus 2"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "lycurgus-4",
+        "name": {
+          "el": "Λυκούργος 4",
+          "en": "Lycurgus 4"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "dysoron-1",
+        "name": {
+          "el": "Δύσωρον 1",
+          "en": "Dysoron 1"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "edonus-3",
+        "name": {
+          "el": "Ηδωνός 3",
+          "en": "Edonus 3"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "lycurgus-3",
+        "name": {
+          "el": "Λυκούργος 3",
+          "en": "Lycurgus 3"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "zygantis-2",
+        "name": {
+          "el": "Ζυγάντης 2",
+          "en": "Zygantis 2"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "zygantis-1",
+        "name": {
+          "el": "Ζυγάντης 1",
+          "en": "Zygantis 1"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "zygantis-3",
+        "name": {
+          "el": "Ζυγάντης 3",
+          "en": "Zygantis 3"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "northern",
+        "name": {
+          "el": "Βορινή",
+          "en": "Northern"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "edonus-2",
+        "name": {
+          "el": "Ηδωνός 2",
+          "en": "Edonus 2"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "edonus-1",
+        "name": {
+          "el": "Ηδωνός 1",
+          "en": "Edonus 1"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "snowhole",
+        "name": {
+          "el": "Χιονότρυπα",
+          "en": "Snowhole"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "lycurgus",
+        "name": {
+          "el": "Λυκούργος",
+          "en": "Lycurgus"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "gully",
+        "name": {
+          "el": "Λούκι",
+          "en": "Gully"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "panoramic",
+        "name": {
+          "el": "Πανοραμική",
+          "en": "Panoramic"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "mesta-2",
+        "name": {
+          "el": "Μέστα 2",
+          "en": "Mesta 2"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "mesta-1",
+        "name": {
+          "el": "Μέστα 1",
+          "en": "Mesta 1"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "dryad",
+        "name": {
+          "el": "Δρυάς",
+          "en": "Dryad"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "isis",
+        "name": {
+          "el": "Ίσιδα",
+          "en": "Isis"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "kalliroi",
+        "name": {
+          "el": "Καλλιρόη",
+          "en": "Kalliroi"
+        },
+        "difficulty": "green"
+      }
+    ]
+  }
+]

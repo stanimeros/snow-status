@@ -1,0 +1,25 @@
+name = "snow-status"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [
+  { pattern = "status.ski-greece.gr", custom_domain = true },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "snow-status"
+database_id = "8a3f8aa0-2dd3-49f5-84f0-3b797901d9e1"
+migrations_dir = "migrations"
+
+# Form: every call (code check or save) per IP; 40-bit codes can't be guessed at this rate.
+[[ratelimits]]
+name = "FORM_LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# API: per key.
+[[ratelimits]]
+name = "API_LIMIT"
+namespace_id = "1002"
+simple = { limit = 60, period = 60 }

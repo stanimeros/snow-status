@@ -1,0 +1,190 @@
+/**
+ * status.ski-greece.gr: one place where each ski centre's person updates its
+ * status, and every platform reads it with its own key.
+ *
+ * - /{centre}: the centre's fixed form link. The passcode (XXXX-XXXX) is typed
+ *   on the page, never in the link, and kept in that browser.
+ * - /v1/centres, /v1/centres/{centre}: read only, `Authorization: Bearer <key>`.
+ * - /docs: how to use the API.
+ *
+ * Centres, lifts, slopes, passcodes and keys (as hashes) are in centres.json
+ * and access.json and change only with a deploy. D1 holds only the current
+ * status of each centre and a log of every save.
+ */
+
+import CENTRES from "./centres.json";
+import ACCESS from "./access.json";
+import {applyReport, cleanReport, normalizeCode, publicCentre, sha256} from "./logic.js";
+import {centrePage, docsPage, homePage, notFoundPage} from "./pages.js";
+
+const byId = new Map(CENTRES.map((c) => [c.id, c]));
+
+/**
+ * @param {unknown} body
+ * @param {number} [status]
+ * @param {Object} [headers]
+ * @return {Response}
+ */
+const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
+  status,
+  headers: {"content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers},
+});
+
+/**
+ * @param {string} body
+ * @param {number} [status]
+ * @return {Response}
+ */
+const html = (body, status = 200) => new Response(body, {
+  status,
+  headers: {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer",
+  },
+});
+
+/**
+ * The passcode entry for a code on a centre, or null.
+ * @param {string} centreId
+ * @param {unknown} code
+ * @return {Promise<Object|null>}
+ */
+async function passcodeOf(centreId, code) {
+  const normalized = normalizeCode(code);
+  if (!normalized) return null;
+  const hash = await sha256(normalized);
+  return ACCESS.passcodes.find((p) => p.centre === centreId && p.hash === hash) || null;
+}
+
+/**
+ * The API key entry for a request's bearer token, or null.
+ * @param {Request} request
+ * @return {Promise<Object|null>}
+ */
+async function apiKeyOf(request) {
+  const m = /^Bearer\s+([A-Za-z0-9_-]{20,128})$/.exec(request.headers.get("authorization") || "");
+  if (!m) return null;
+  const hash = await sha256(m[1]);
+  return ACCESS.apiKeys.find((k) => k.hash === hash) || null;
+}
+
+/**
+ * @param {Object} env
+ * @param {string} centreId
+ * @return {Promise<Object|null>}
+ */
+async function stateOf(env, centreId) {
+  const row = await env.DB.prepare("SELECT data FROM status WHERE centre = ?").bind(centreId).first();
+  return row ? JSON.parse(row.data) : null;
+}
+
+/**
+ * Form calls: {code} checks a passcode and returns the centre's current
+ * values; {code, report} also saves. Every call counts against the IP's
+ * limit, so a code can't be guessed.
+ * @param {Request} request
+ * @param {Object} env
+ * @param {Object} centre
+ * @return {Promise<Response>}
+ */
+async function formApi(request, env, centre) {
+  const ip = request.headers.get("cf-connecting-ip") || "local";
+  const {success} = await env.FORM_LIMIT.limit({key: ip});
+  if (!success) return json({error: "too-many"}, 429);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({error: "bad-request"}, 400);
+  }
+  const passcode = await passcodeOf(centre.id, body?.code);
+  if (!passcode) return json({error: "code"}, 403);
+  if (body.report === undefined) {
+    return json({centre: publicCentre(centre, await stateOf(env, centre.id))});
+  }
+  const {report, error} = cleanReport(body.report, centre);
+  if (error) return json({error}, 400);
+  const now = new Date().toISOString();
+  const next = applyReport(await stateOf(env, centre.id), report, now);
+  await env.DB.batch([
+    env.DB.prepare(
+        "INSERT INTO status (centre, data, updated_at) VALUES (?1, ?2, ?3) " +
+        "ON CONFLICT(centre) DO UPDATE SET data = ?2, updated_at = ?3",
+    ).bind(centre.id, JSON.stringify(next), now),
+    env.DB.prepare("INSERT INTO log (centre, passcode, at, report) VALUES (?, ?, ?, ?)")
+        .bind(centre.id, passcode.id, now, JSON.stringify(report)),
+  ]);
+  return json({centre: publicCentre(centre, next)});
+}
+
+/**
+ * The read API, for platforms with a key.
+ * @param {Request} request
+ * @param {Object} env
+ * @param {string|null} centreId - null for every centre
+ * @return {Promise<Response>}
+ */
+async function readApi(request, env, centreId) {
+  const key = await apiKeyOf(request);
+  if (!key) return json({error: "unauthorized"}, 401, {"www-authenticate": "Bearer"});
+  const {success} = await env.API_LIMIT.limit({key: key.id});
+  if (!success) return json({error: "too-many"}, 429);
+  let body;
+  if (centreId) {
+    const centre = byId.get(centreId);
+    if (!centre) return json({error: "not-found"}, 404);
+    body = publicCentre(centre, await stateOf(env, centre.id));
+  } else {
+    const {results} = await env.DB.prepare("SELECT centre, data FROM status").all();
+    const states = new Map(results.map((r) => [r.centre, JSON.parse(r.data)]));
+    body = {centres: CENTRES.map((c) => publicCentre(c, states.get(c.id) || null))};
+  }
+  const text = JSON.stringify(body);
+  const etag = `"${(await sha256(text)).slice(0, 32)}"`;
+  const headers = {"etag": etag, "cache-control": "no-cache", "access-control-allow-origin": "*"};
+  if (request.headers.get("if-none-match") === etag) return new Response(null, {status: 304, headers});
+  return new Response(text, {headers: {"content-type": "application/json; charset=utf-8", ...headers}});
+}
+
+export default {
+  /**
+   * @param {Request} request
+   * @param {Object} env
+   * @return {Promise<Response>}
+   */
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    const method = request.method;
+
+    if (method === "OPTIONS" && path.startsWith("/v1/")) {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "access-control-allow-origin": "*",
+          "access-control-allow-headers": "authorization, if-none-match",
+          "access-control-allow-methods": "GET",
+          "access-control-max-age": "86400",
+        },
+      });
+    }
+    if (path === "/v1/centres" && method === "GET") return readApi(request, env, null);
+    const one = /^\/v1\/centres\/([a-z0-9-]+)$/.exec(path);
+    if (one && method === "GET") return readApi(request, env, one[1]);
+
+    const form = /^\/api\/([a-z0-9-]+)$/.exec(path);
+    if (form && method === "POST") {
+      const centre = byId.get(form[1]);
+      return centre ? formApi(request, env, centre) : json({error: "not-found"}, 404);
+    }
+
+    if (method !== "GET" && method !== "HEAD") return json({error: "method"}, 405);
+    if (path === "/") return html(homePage(CENTRES));
+    if (path === "/docs") return html(docsPage(CENTRES, url.origin));
+    const page = /^\/([a-z0-9-]+)$/.exec(path);
+    if (page && byId.has(page[1])) return html(centrePage(byId.get(page[1])));
+    return html(notFoundPage(), 404);
+  },
+};

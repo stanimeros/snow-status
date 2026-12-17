@@ -1,0 +1,56 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {applyReport, cleanReport, normalizeCode, publicCentre} from "../src/logic.js";
+
+const centre = {
+  id: "ziria",
+  name: {el: "Ζήρεια", en: "Ziria"},
+  lifts: [{id: "drag-lift", name: {el: "Συρόμενος", en: "Drag Lift"}}],
+  slopes: [{id: "main-slope", name: {el: "Κύρια", en: "Main"}, difficulty: "red"}],
+};
+
+test("codes are normalized as typed", () => {
+  assert.equal(normalizeCode("k7mp 4xrt"), "K7MP4XRT");
+  assert.equal(normalizeCode("K7MP-4XRT"), "K7MP4XRT");
+  assert.equal(normalizeCode("K7MP-4XR0"), null); // 0 is not in the alphabet
+  assert.equal(normalizeCode("K7MP"), null);
+  assert.equal(normalizeCode(undefined), null);
+});
+
+test("a report needs the centre status and only known items", () => {
+  assert.equal(cleanReport({}, centre).error, "status");
+  assert.equal(cleanReport({status: "open", lifts: {"x": "open"}}, centre).error, "lifts");
+  assert.equal(cleanReport({status: "open", slopes: {"main-slope": "maybe"}}, centre).error, "slopes");
+  assert.equal(cleanReport({status: "open", road: "icy"}, centre).error, "road");
+  const {report} = cleanReport({status: "open", road: "chains", lifts: {"drag-lift": "open"}}, centre);
+  assert.deepEqual(report.lifts, {"drag-lift": "open"});
+  assert.equal(report.road, "chains");
+});
+
+test("snow is one value or a range, in either order", () => {
+  assert.deepEqual(cleanReport({status: "open", snowMinCm: "40"}, centre).report.snow, {minCm: 40, maxCm: 40});
+  assert.deepEqual(cleanReport({status: "open", snowMinCm: 60, snowMaxCm: 40}, centre).report.snow, {minCm: 40, maxCm: 60});
+  assert.equal(cleanReport({status: "open", snowMinCm: "", snowMaxCm: ""}, centre).report.snow, null);
+  assert.equal(cleanReport({status: "open", snowMinCm: -5}, centre).error, "snow");
+});
+
+test("notes are short plain text without links", () => {
+  assert.equal(cleanReport({status: "open", note: "  Ανοιχτά\nμέχρι Κυριακή "}, centre).report.note, "Ανοιχτά μέχρι Κυριακή");
+  assert.equal(cleanReport({status: "open", note: "δείτε www.x.gr"}, centre).error, "note-link");
+  assert.equal(cleanReport({status: "open", note: "x".repeat(201)}, centre).error, "note-long");
+});
+
+test("changedAt moves only when a value changes; updatedAt on every save", () => {
+  const r1 = cleanReport({status: "open", lifts: {"drag-lift": "open"}, note: "a"}, centre).report;
+  const s1 = applyReport(null, r1, "T1");
+  const r2 = cleanReport({status: "open", lifts: {"drag-lift": "closed"}, note: "a"}, centre).report;
+  const s2 = applyReport(s1, r2, "T2");
+  assert.equal(s2.updatedAt, "T2");
+  assert.equal(s2.status.changedAt, "T1");
+  assert.equal(s2.note.changedAt, "T1");
+  assert.deepEqual(s2.lifts["drag-lift"], {value: "closed", changedAt: "T2"});
+  const out = publicCentre(centre, s2);
+  assert.equal(out.lifts[0].status, "closed");
+  assert.equal(out.slopes[0].status, null);
+  assert.equal(out.road.status, null);
+});

@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+.secrets/
+.dev.vars
+src/access.json

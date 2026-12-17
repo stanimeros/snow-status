@@ -5,7 +5,7 @@
  *
  * The structure of every centre (names, lifts, slopes) is fixed in
  * centres.json and changes only with a deploy. A centre's person sends only
- * statuses, an optional snow depth and an optional note.
+ * statuses, optional snow values and an optional note.
  */
 
 export const CENTRE_STATUSES = ["open", "closed"];
@@ -41,8 +41,11 @@ export async function sha256(text) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** Snow values, in cm: fresh snow, and depth at the base, middle and top. */
+export const SNOW_FIELDS = ["freshCm", "baseCm", "midCm", "topCm"];
+
 /**
- * A snow depth in whole cm, undefined when empty, null when not plausible.
+ * A snow value in whole cm, undefined when empty, null when not plausible.
  * @param {unknown} v
  * @return {number|undefined|null}
  */
@@ -76,15 +79,14 @@ export function cleanReport(raw, centre) {
   const slopes = items(raw.slopes, centre.slopes);
   if (!lifts) return {error: "lifts"};
   if (!slopes) return {error: "slopes"};
-  const a = depth(raw.snowMinCm);
-  const b = depth(raw.snowMaxCm);
-  if (a === null || b === null) return {error: "snow"};
-  let snow = null;
-  if (a !== undefined || b !== undefined) {
-    const lo = Math.min(a ?? b, b ?? a);
-    const hi = Math.max(a ?? b, b ?? a);
-    snow = {minCm: lo, maxCm: hi};
+  const given = raw.snow && typeof raw.snow === "object" ? raw.snow : {};
+  let snow = {};
+  for (const f of SNOW_FIELDS) {
+    const v = depth(given[f]);
+    if (v === null) return {error: "snow"};
+    snow[f] = v ?? null;
   }
+  if (SNOW_FIELDS.every((f) => snow[f] === null)) snow = null;
   let note = typeof raw.note === "string" ? raw.note.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim() : "";
   if (note.length > MAX_NOTE) return {error: "note-long"};
   if (/https?:|www\.|<|>/i.test(note)) return {error: "note-link"};
@@ -116,7 +118,7 @@ export function applyReport(prev, report, now) {
     lifts: items(prev?.lifts, report.lifts),
     slopes: items(prev?.slopes, report.slopes),
     snow: report.snow == null ? null :
-      prev?.snow && same({minCm: prev.snow.minCm, maxCm: prev.snow.maxCm}, report.snow) ?
+      prev?.snow && same(SNOW_FIELDS.map((f) => prev.snow[f] ?? null), SNOW_FIELDS.map((f) => report.snow[f])) ?
         prev.snow : {...report.snow, changedAt: now},
     note: report.note == null ? null :
       prev?.note?.text === report.note ? prev.note : {text: report.note, changedAt: now},
@@ -142,7 +144,8 @@ export function publicCentre(centre, state) {
     slopes: centre.slopes.map((s) => ({
       id: s.id, name: s.name, difficulty: s.difficulty ?? null, ...value(state?.slopes?.[s.id]),
     })),
-    snow: state?.snow ?? null,
+    snow: state?.snow && SNOW_FIELDS.some((f) => f in state.snow) ?
+      {...Object.fromEntries(SNOW_FIELDS.map((f) => [f, state.snow[f] ?? null])), changedAt: state.snow.changedAt} : null,
     note: state?.note ?? null,
   };
 }

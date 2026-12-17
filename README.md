@@ -14,7 +14,7 @@ GET https://status.ski-greece.gr/v1/centres/{id}
 Authorization: Bearer <key>
 ```
 
-Format and centre ids: [status.ski-greece.gr/docs](https://status.ski-greece.gr/docs)
+Format: [status.ski-greece.gr/docs](https://status.ski-greece.gr/docs)
 
 ## Development
 

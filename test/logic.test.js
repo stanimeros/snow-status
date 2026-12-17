@@ -27,11 +27,17 @@ test("a report needs the centre status and only known items", () => {
   assert.equal(report.road, "chains");
 });
 
-test("snow is one value or a range, in either order", () => {
-  assert.deepEqual(cleanReport({status: "open", snowMinCm: "40"}, centre).report.snow, {minCm: 40, maxCm: 40});
-  assert.deepEqual(cleanReport({status: "open", snowMinCm: 60, snowMaxCm: 40}, centre).report.snow, {minCm: 40, maxCm: 60});
-  assert.equal(cleanReport({status: "open", snowMinCm: "", snowMaxCm: ""}, centre).report.snow, null);
-  assert.equal(cleanReport({status: "open", snowMinCm: -5}, centre).error, "snow");
+test("snow has four optional values", () => {
+  assert.deepEqual(cleanReport({status: "open", snow: {freshCm: "0", baseCm: 20, topCm: "30"}}, centre).report.snow,
+      {freshCm: 0, baseCm: 20, midCm: null, topCm: 30});
+  assert.equal(cleanReport({status: "open", snow: {freshCm: "", baseCm: ""}}, centre).report.snow, null);
+  assert.equal(cleanReport({status: "open"}, centre).report.snow, null);
+  assert.equal(cleanReport({status: "open", snow: {midCm: -5}}, centre).error, "snow");
+  const s1 = applyReport(null, cleanReport({status: "open", snow: {baseCm: 20}}, centre).report, "T1");
+  const s2 = applyReport(s1, cleanReport({status: "open", snow: {baseCm: "20"}}, centre).report, "T2");
+  assert.equal(s2.snow.changedAt, "T1");
+  assert.deepEqual(publicCentre(centre, s2).snow, {freshCm: null, baseCm: 20, midCm: null, topCm: null, changedAt: "T1"});
+  assert.equal(publicCentre(centre, {snow: {minCm: 40, maxCm: 60, changedAt: "T0"}}).snow, null);
 });
 
 test("notes are short plain text without links", () => {

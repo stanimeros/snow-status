@@ -182,7 +182,7 @@ export default {
 
     if (method !== "GET" && method !== "HEAD") return json({error: "method"}, 405);
     if (path === "/") return html(homePage(CENTRES));
-    if (path === "/docs") return html(docsPage(CENTRES, url.origin));
+    if (path === "/docs") return html(docsPage(url.origin));
     const page = /^\/([a-z0-9-]+)$/.exec(path);
     if (page && byId.has(page[1])) return html(centrePage(byId.get(page[1])));
     return html(notFoundPage(), 404);

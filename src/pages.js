@@ -34,14 +34,18 @@ p{margin:8px 0}
 .seg button.on[data-v=chains]{background:var(--warn);color:#fff}
 input,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff}
 textarea{min-height:72px;resize:vertical}
-.snow{display:flex;gap:8px;align-items:center}
+.snow{display:grid;grid-template-columns:1fr 96px auto;gap:8px 10px;align-items:center}
 .snow input{width:96px}
 .primary{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:14px;margin-top:20px;cursor:pointer}
 .primary[aria-busy=true]{opacity:.6;cursor:progress}
 .link{background:none;border:0;color:var(--accent);font:inherit;font-size:.9rem;cursor:pointer;padding:0}
 .links{display:flex;gap:16px;margin:4px 0 0}
 .error{color:var(--bad);font-size:.9rem;margin-top:8px}
-.saved{color:var(--ok);font-weight:600;margin-top:12px}
+.saved{color:var(--ok);font-weight:600;margin-top:8px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.top .link{margin-top:6px;white-space:nowrap}
+.savebar{position:sticky;bottom:0;background:var(--bg);margin:20px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.savebar .primary{margin-top:0}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--line)}
 .d-green{background:#16a34a}.d-blue{background:#2563eb}.d-red{background:#dc2626}.d-black{background:#111}
 footer{margin-top:40px;color:var(--muted);font-size:.85rem;text-align:center}
@@ -52,7 +56,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:au
 code{font-size:.9em}
 `;
 
-const FOOTER = `<footer><a href="https://ski-greece.gr">Ski Greece</a> &nbsp;|&nbsp; <a href="/docs">API</a> &nbsp;|&nbsp; <a href="mailto:info@ski-greece.gr">info@ski-greece.gr</a></footer>`;
+const FOOTER = `<footer>Powered by <a href="https://ski-greece.gr">ski-greece.gr</a></footer>`;
 
 /**
  * @param {string} title
@@ -91,7 +95,7 @@ export function notFoundPage() {
 export function centrePage(centre) {
   const data = JSON.stringify({id: centre.id}).replace(/</g, "\\u003c");
   return layout(centre.name.el, `
-<h1>${esc(centre.name.el)}</h1>
+<div class="top"><h1>${esc(centre.name.el)}</h1><button class="link" type="button" id="logout" hidden>Αποσύνδεση</button></div>
 
 <section id="login" class="card" hidden>
   <form id="login-form" novalidate>
@@ -120,8 +124,10 @@ export function centrePage(centre) {
 
   <h2>Χιόνι (προαιρετικό)</h2>
   <div class="card snow">
-    <span>Από</span><input id="snow-min" type="number" min="0" max="1000" inputmode="numeric">
-    <span>έως</span><input id="snow-max" type="number" min="0" max="1000" inputmode="numeric"><span>cm</span>
+    <label for="snow-freshCm">Φρέσκο χιόνι</label><input id="snow-freshCm" type="number" min="0" max="1000" inputmode="numeric"><span>cm</span>
+    <label for="snow-baseCm">Ύψος στη βάση</label><input id="snow-baseCm" type="number" min="0" max="1000" inputmode="numeric"><span>cm</span>
+    <label for="snow-midCm">Ύψος στη μέση</label><input id="snow-midCm" type="number" min="0" max="1000" inputmode="numeric"><span>cm</span>
+    <label for="snow-topCm">Ύψος στην κορυφή</label><input id="snow-topCm" type="number" min="0" max="1000" inputmode="numeric"><span>cm</span>
   </div>
 
   <h2>Σημείωση (προαιρετική)</h2>
@@ -130,10 +136,11 @@ export function centrePage(centre) {
     <p class="muted"><span id="note-count">0</span>/200</p>
   </div>
 
-  <div id="save-error" class="error" hidden></div>
-  <button class="primary" id="save" type="button">Αποθήκευση</button>
-  <div id="saved" class="saved" hidden>Αποθηκεύτηκε.</div>
-  <p class="links" style="margin-top:20px"><button class="link" type="button" id="logout">Αποσύνδεση</button></p>
+  <div class="savebar">
+    <button class="primary" id="save" type="button">Αποθήκευση</button>
+    <div id="save-error" class="error" hidden></div>
+    <div id="saved" class="saved" hidden>Αποθηκεύτηκε.</div>
+  </div>
 </section>
 
 <script type="application/json" id="centre">${data}</script>
@@ -145,6 +152,7 @@ const FORM_SCRIPT = `
   const {id} = JSON.parse(document.getElementById("centre").textContent);
   const KEY = "code:" + id;
   const $ = (s) => document.getElementById(s);
+  const SNOW = ["freshCm", "baseCm", "midCm", "topCm"];
   const LABELS = {
     status: [["open", "Ανοιχτό"], ["closed", "Κλειστό"]],
     road: [["open", "Ανοιχτός"], ["chains", "Αλυσίδες"], ["closed", "Κλειστός"]],
@@ -212,15 +220,14 @@ const FORM_SCRIPT = `
     seg(document.querySelector('[data-field=road]'), LABELS.road, () => values.road, (v) => { values.road = v; });
     renderItems("lifts", centre.lifts);
     renderItems("slopes", centre.slopes);
-    $("snow-min").value = centre.snow ? centre.snow.minCm : "";
-    $("snow-max").value = centre.snow && centre.snow.maxCm !== centre.snow.minCm ? centre.snow.maxCm : "";
+    for (const f of SNOW) $("snow-" + f).value = centre.snow?.[f] ?? "";
     $("note").value = centre.note ? centre.note.text : "";
     $("note-count").textContent = $("note").value.length;
-    $("login").hidden = true; $("form").hidden = false;
+    $("login").hidden = true; $("form").hidden = false; $("logout").hidden = false;
   };
 
   const showLogin = (error) => {
-    $("form").hidden = true; $("login").hidden = false;
+    $("form").hidden = true; $("login").hidden = false; $("logout").hidden = true;
     $("login-error").hidden = !error; $("login-error").textContent = error ? errorText(error) : "";
   };
 
@@ -263,7 +270,7 @@ const FORM_SCRIPT = `
     const report = {
       status: values.status, road: values.road,
       lifts: pick(values.lifts), slopes: pick(values.slopes),
-      snowMinCm: $("snow-min").value, snowMaxCm: $("snow-max").value,
+      snow: Object.fromEntries(SNOW.map((f) => [f, $("snow-" + f).value])),
       note: $("note").value,
     };
     btn.setAttribute("aria-busy", "true"); btn.textContent = "Αποθήκευση...";
@@ -284,12 +291,10 @@ const FORM_SCRIPT = `
 `;
 
 /**
- * @param {Array<Object>} centres
  * @param {string} origin
  * @return {string}
  */
-export function docsPage(centres, origin) {
-  const ids = centres.map((c) => `<li><code>${esc(c.id)}</code> ${esc(c.name.el)}</li>`).join("");
+export function docsPage(origin) {
   const example = JSON.stringify({
     id: "ziria",
     name: {el: "Χιονοδρομικό Κέντρο Ζήρειας", en: "Ziria Ski Center"},
@@ -298,7 +303,7 @@ export function docsPage(centres, origin) {
     road: {status: "chains", changedAt: "2026-12-18T16:05:00.000Z"},
     lifts: [{id: "drag-lift", name: {el: "Συρόμενος", en: "Drag Lift"}, status: "open", changedAt: "2026-12-19T07:42:10.000Z"}],
     slopes: [{id: "main-slope", name: {el: "Κύρια πίστα", en: "Main Slope"}, difficulty: "red", status: "open", changedAt: "2026-12-19T07:42:10.000Z"}],
-    snow: {minCm: 40, maxCm: 60, changedAt: "2026-12-19T07:42:10.000Z"},
+    snow: {freshCm: 0, baseCm: 20, midCm: 30, topCm: 30, changedAt: "2026-12-19T07:42:10.000Z"},
     note: {text: "Ανοιχτά μέχρι την Κυριακή", changedAt: "2026-12-19T07:42:10.000Z"},
   }, null, 2);
   return layout("API κατάστασης χιονοδρομικών", `
@@ -318,12 +323,9 @@ Authorization: Bearer &lt;key&gt;</pre>
 <li><code>road.status</code>: <code>open</code> | <code>chains</code> | <code>closed</code></li>
 <li><code>lifts[].status</code>, <code>slopes[].status</code>: <code>open</code> | <code>closed</code></li>
 <li><code>slopes[].difficulty</code>: <code>green</code> | <code>blue</code> | <code>red</code> | <code>black</code></li>
-<li><code>snow</code>: depth on the slopes in cm (<code>minCm</code> = <code>maxCm</code> for a single value), or <code>null</code></li>
+<li><code>snow</code>: in cm, <code>freshCm</code> (fresh snow), <code>baseCm</code>, <code>midCm</code>, <code>topCm</code> (depth at base, middle, top); each may be <code>null</code>. <code>snow</code> is <code>null</code> if none is set.</li>
 <li><code>note</code>: free text from the centre, at most 200 characters, or <code>null</code></li>
 </ul>
 <p class="muted">Ids never change. Names may.</p>
-<pre>${esc(example)}</pre>
-
-<h2>Centres</h2>
-<ul>${ids}</ul>`);
+<pre>${esc(example)}</pre>`);
 }

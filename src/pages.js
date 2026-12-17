@@ -381,7 +381,7 @@ const FORM_SCRIPT = `
  * @return {string}
  */
 export function docsPage(origin) {
-  const example = JSON.stringify({
+  const example = JSON.stringify({centres: [{
     id: "ziria",
     name: {el: "Χιονοδρομικό Κέντρο Ζήρειας", en: "Ziria Ski Center"},
     updatedAt: "2026-12-19T07:42:10.000Z",
@@ -392,19 +392,18 @@ export function docsPage(origin) {
     services: [{id: "chalet", name: {el: "Σαλέ", en: "Chalet"}, status: "open", changedAt: "2026-12-19T07:42:10.000Z"}],
     snow: {freshCm: 0, baseCm: 20, midCm: 30, topCm: 30, changedAt: "2026-12-19T07:42:10.000Z"},
     note: {text: "Ανοιχτά μέχρι την Κυριακή", changedAt: "2026-12-19T07:42:10.000Z"},
-  }, null, 2);
+  }, "..."]}, null, 2);
   return layout("API κατάστασης χιονοδρομικών", `
 <h1>API κατάστασης χιονοδρομικών</h1>
 <p>Το API δίνει την τρέχουσα κατάσταση των χιονοδρομικών κέντρων, όπως τη δηλώνει κάθε κέντρο. Η χρήση είναι δωρεάν, με αναφορά του κέντρου ως πηγής. Για κλειδί, στείλτε email στο <a href="mailto:info@ski-greece.gr">info@ski-greece.gr</a> με το όνομα της πλατφόρμας σας.</p>
 
 <h2>Requests</h2>
 <pre>GET ${esc(origin)}/v1/centres
-GET ${esc(origin)}/v1/centres/{id}
 Authorization: Bearer &lt;key&gt;</pre>
-<p class="muted">Poll every 5 minutes; at most 1 request per minute per key. Use <code>/v1/centres</code> for all centres in one request. <code>If-None-Match</code> with the last <code>ETag</code> returns <code>304</code> if unchanged. Server-side only: cache the response on your server.</p>
+<p class="muted">Every centre in one request. At most 1 request per 5 minutes per key; sooner returns <code>429</code> with <code>Retry-After</code> in seconds. <code>If-None-Match</code> with the last <code>ETag</code> returns <code>304</code> if unchanged. Server-side only: cache the response on your server.</p>
 
 <h2>Response</h2>
-<p class="muted"><code>/v1/centres</code> returns <code>{"centres": [...]}</code>. <code>changedAt</code>: when the value last changed. <code>updatedAt</code>: the centre's last save.</p>
+<p class="muted"><code>changedAt</code>: when the value last changed. <code>updatedAt</code>: the centre's last save.</p>
 <ul>
 <li><code>centre.status</code>: <code>open</code> | <code>closed</code></li>
 <li><code>road.status</code>: <code>open</code> | <code>chains</code> | <code>closed</code></li>

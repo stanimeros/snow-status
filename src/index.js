@@ -4,7 +4,8 @@
  *
  * - /{centre}: the centre's fixed form link. The passcode (XXXX-XXXX) is typed
  *   on the page, never in the link, and kept in that browser.
- * - /v1/centres, /v1/centres/{centre}: read only, `Authorization: Bearer <key>`.
+ * - /v1/centres: every centre, read only, `Authorization: Bearer <key>`, one
+ *   request per 5 minutes per key.
  * - /docs: how to use the API.
  *
  * Centres, lifts, slopes, passcodes and keys (as hashes) are in centres.json
@@ -153,34 +154,33 @@ async function formApi(request, env, ctx, centre) {
   return json({centre: publicCentre(centre, next)});
 }
 
+/** Seconds a key waits between API requests. */
+const API_EVERY_S = 300;
+
 /**
- * The read API, for platforms with a key.
+ * The read API, for platforms with a key: every centre in one request, one
+ * request per API_EVERY_S per key. The last request of each key is in
+ * api_usage, so the limit needs no other store.
  * @param {Request} request
  * @param {Object} env
  * @param {ExecutionContext} ctx
- * @param {string|null} centreId - null for every centre
  * @return {Promise<Response>}
  */
-async function readApi(request, env, ctx, centreId) {
+async function readApi(request, env, ctx) {
   const key = await apiKeyOf(request);
   if (!key) return json({error: "unauthorized"}, 401, {"www-authenticate": "Bearer"});
-  const {success} = await env.API_LIMIT.limit({key: key.id});
-  if (!success) return json({error: "too-many"}, 429, {"retry-after": "60"});
+  const last = await env.DB.prepare("SELECT last_at FROM api_usage WHERE key = ? ORDER BY day DESC LIMIT 1")
+      .bind(key.id).first();
+  const wait = last ? Math.ceil(API_EVERY_S - (Date.now() - Date.parse(last.last_at)) / 1000) : 0;
+  if (wait > 0) return json({error: "too-many", retryAfter: wait}, 429, {"retry-after": String(wait)});
   const now = new Date().toISOString();
   ctx.waitUntil(env.DB.prepare(
       "INSERT INTO api_usage (key, day, requests, last_at) VALUES (?1, ?2, 1, ?3) " +
       "ON CONFLICT(key, day) DO UPDATE SET requests = requests + 1, last_at = ?3",
   ).bind(key.id, now.slice(0, 10), now).run());
-  let body;
-  if (centreId) {
-    const centre = byId.get(centreId);
-    if (!centre) return json({error: "not-found"}, 404);
-    body = publicCentre(centre, await stateOf(env, centre.id));
-  } else {
-    const {results} = await env.DB.prepare("SELECT centre, data FROM status").all();
-    const states = new Map(results.map((r) => [r.centre, JSON.parse(r.data)]));
-    body = {centres: CENTRES.map((c) => publicCentre(c, states.get(c.id) || null))};
-  }
+  const {results} = await env.DB.prepare("SELECT centre, data FROM status").all();
+  const states = new Map(results.map((r) => [r.centre, JSON.parse(r.data)]));
+  const body = {centres: CENTRES.map((c) => publicCentre(c, states.get(c.id) || null))};
   const text = JSON.stringify(body);
   const etag = `"${(await sha256(text)).slice(0, 32)}"`;
   const headers = {"etag": etag, "cache-control": "no-cache", "access-control-allow-origin": "*"};
@@ -211,9 +211,7 @@ export default {
         },
       });
     }
-    if (path === "/v1/centres" && method === "GET") return readApi(request, env, ctx, null);
-    const one = /^\/v1\/centres\/([a-z0-9-]+)$/.exec(path);
-    if (one && method === "GET") return readApi(request, env, ctx, one[1]);
+    if (path === "/v1/centres" && method === "GET") return readApi(request, env, ctx);
 
     const form = /^\/api\/([a-z0-9-]+)$/.exec(path);
     if (form && method === "POST") {

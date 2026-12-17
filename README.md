@@ -23,11 +23,10 @@ Bugs, missing lifts or slopes, ideas: [issues](https://github.com/stanimeros/sno
 
 ```
 GET https://status.ski-greece.gr/v1/centres
-GET https://status.ski-greece.gr/v1/centres/{id}
 Authorization: Bearer <key>
 ```
 
-Poll every 5 minutes (limit: 1 request per minute per key).
+Every centre in one request. 1 request per 5 minutes per key.
 
 Format: [status.ski-greece.gr/docs](https://status.ski-greece.gr/docs)
 

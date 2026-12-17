@@ -60,3 +60,15 @@ test("changedAt moves only when a value changes; updatedAt on every save", () =>
   assert.equal(out.slopes[0].status, null);
   assert.equal(out.road.status, null);
 });
+
+test("services are each centre's own list, optional", () => {
+  const withServices = {...centre, services: [{id: "chalet", name: {el: "Σαλέ", en: "Chalet"}}]};
+  assert.equal(cleanReport({status: "open", services: {"chalet": "open"}}, centre).error, "services");
+  assert.equal(cleanReport({status: "open", services: {"sledges": "open"}}, withServices).error, "services");
+  const r = cleanReport({status: "open", services: {"chalet": "open"}}, withServices).report;
+  const out = publicCentre(withServices, applyReport(null, r, "T1"));
+  assert.deepEqual(out.services, [{id: "chalet", name: {el: "Σαλέ", en: "Chalet"}, status: "open", changedAt: "T1"}]);
+  assert.deepEqual(publicCentre(centre, null).services, []);
+  // A state saved before services existed still reads.
+  assert.equal(publicCentre(withServices, {updatedAt: "T0"}).services[0].status, null);
+});

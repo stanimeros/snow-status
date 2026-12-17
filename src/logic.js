@@ -3,8 +3,8 @@
  * keys, what a report may contain and how a saved report changes the stored
  * state of a centre.
  *
- * The structure of every centre (names, lifts, slopes) is fixed in
- * centres.json and changes only with a deploy. A centre's person sends only
+ * The structure of every centre (names, lifts, slopes, and its own optional
+ * list of services such as a chalet or sledges) is fixed in centres.json and changes only with a deploy. A centre's person sends only
  * statuses, optional snow values and an optional note.
  */
 
@@ -60,7 +60,7 @@ function depth(v) {
  * Unknown lifts or slopes and unknown values are errors, not dropped, so a
  * stale page never saves half a report.
  * @param {Object} raw
- * @param {{lifts: Array<{id: string}>, slopes: Array<{id: string}>}} centre
+ * @param {{lifts: Array<{id: string}>, slopes: Array<{id: string}>, services?: Array<{id: string}>}} centre
  * @return {{report?: Object, error?: string}}
  */
 export function cleanReport(raw, centre) {
@@ -79,6 +79,8 @@ export function cleanReport(raw, centre) {
   const slopes = items(raw.slopes, centre.slopes);
   if (!lifts) return {error: "lifts"};
   if (!slopes) return {error: "slopes"};
+  const services = items(raw.services, centre.services || []);
+  if (!services) return {error: "services"};
   const given = raw.snow && typeof raw.snow === "object" ? raw.snow : {};
   let snow = {};
   for (const f of SNOW_FIELDS) {
@@ -91,7 +93,7 @@ export function cleanReport(raw, centre) {
   if (note.length > MAX_NOTE) return {error: "note-long"};
   if (/https?:|www\.|<|>/i.test(note)) return {error: "note-link"};
   if (!note) note = null;
-  return {report: {status: raw.status, road: raw.road ?? null, lifts, slopes, snow, note}};
+  return {report: {status: raw.status, road: raw.road ?? null, lifts, slopes, services, snow, note}};
 }
 
 /**
@@ -117,6 +119,7 @@ export function applyReport(prev, report, now) {
     road: report.road == null ? (prev?.road || null) : keep(prev?.road, report.road),
     lifts: items(prev?.lifts, report.lifts),
     slopes: items(prev?.slopes, report.slopes),
+    services: items(prev?.services, report.services || {}),
     snow: report.snow == null ? null :
       prev?.snow && same(SNOW_FIELDS.map((f) => prev.snow[f] ?? null), SNOW_FIELDS.map((f) => report.snow[f])) ?
         prev.snow : {...report.snow, changedAt: now},
@@ -144,6 +147,7 @@ export function publicCentre(centre, state) {
     slopes: centre.slopes.map((s) => ({
       id: s.id, name: s.name, difficulty: s.difficulty ?? null, ...value(state?.slopes?.[s.id]),
     })),
+    services: (centre.services || []).map((s) => ({id: s.id, name: s.name, ...value(state?.services?.[s.id])})),
     snow: state?.snow && SNOW_FIELDS.some((f) => f in state.snow) ?
       {...Object.fromEntries(SNOW_FIELDS.map((f) => [f, state.snow[f] ?? null])), changedAt: state.snow.changedAt} : null,
     note: state?.note ?? null,

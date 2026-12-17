@@ -1089,6 +1089,29 @@
         },
         "difficulty": "green"
       }
+    ],
+    "services": [
+      {
+        "id": "chalet",
+        "name": {
+          "el": "Σαλέ",
+          "en": "Chalet"
+        }
+      },
+      {
+        "id": "snowmobile-buggy",
+        "name": {
+          "el": "Snowmobile / buggy",
+          "en": "Snowmobile / buggy"
+        }
+      },
+      {
+        "id": "kids-sledges",
+        "name": {
+          "el": "Παιδικά έλκηθρα",
+          "en": "Kids' sledges"
+        }
+      }
     ]
   },
   {

@@ -25,6 +25,7 @@ h1{font-size:26px;line-height:1.2;font-weight:650;letter-spacing:-.025em;margin:
 h2{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0}
 p{margin:8px 0}
 .muted{color:var(--muted);font-size:13px}
+.fix{margin:4px 2px 16px}
 .bar{display:flex;align-items:stretch;justify-content:space-between;height:56px;margin:0 -16px 12px;padding:0 16px;border-bottom:1px solid var(--line)}
 .brand{align-self:center}
 .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:-.01em}
@@ -176,6 +177,12 @@ export function centrePage(centre) {
     <div id="slopes"></div>
   </div>
 
+  <div class="card" id="services-card" hidden>
+    <div class="head"><div class="title"><h2>Υπηρεσίες</h2><span class="count" id="services-count"></span></div>
+      <div class="actions"><button class="ghost" type="button" data-all="services" data-v="open">Όλες σε λειτουργία</button><button class="ghost" type="button" data-all="services" data-v="closed">Καμία</button></div></div>
+    <div id="services"></div>
+  </div>
+
   <div class="card">
     <div class="head"><div class="title"><h2>Χιόνι</h2><span class="count">προαιρετικό</span></div></div>
     <div class="pad snow">
@@ -193,6 +200,8 @@ export function centrePage(centre) {
       <div class="foot"><span class="count"><span id="note-count">0</span>/200</span></div>
     </div>
   </div>
+
+  <p class="muted fix">Λείπει ή είναι λάθος κάποιος αναβατήρας, πίστα ή υπηρεσία; Θέλετε να προσθέσετε υπηρεσία; Στείλτε email στο <a href="mailto:info@ski-greece.gr?subject=${encodeURIComponent(centre.name.el)}">info@ski-greece.gr</a>.</p>
 
   <div class="savebar">
     <div class="msg">
@@ -219,6 +228,7 @@ const FORM_SCRIPT = `
     road: [["open", "Ανοιχτός"], ["chains", "Αλυσίδες"], ["closed", "Κλειστός"]],
     lift: [["open", "Ανοιχτός"], ["closed", "Κλειστός"]],
     slope: [["open", "Ανοιχτή"], ["closed", "Κλειστή"]],
+    service: [["open", "Λειτουργεί"], ["closed", "Δεν λειτουργεί"]],
   };
   const ERRORS = {
     "code": "Λάθος κωδικός.",
@@ -231,7 +241,7 @@ const FORM_SCRIPT = `
   const errorText = (e) => ERRORS[e] || "Σφάλμα. Ανανεώστε τη σελίδα.";
   let code = null;
   let centre = null;
-  const values = {status: null, road: null, lifts: {}, slopes: {}};
+  const values = {status: null, road: null, lifts: {}, slopes: {}, services: {}};
 
   const store = (c) => { try { c ? localStorage.setItem(KEY, c) : localStorage.removeItem(KEY); } catch (e) {} };
   const stored = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
@@ -256,7 +266,7 @@ const FORM_SCRIPT = `
 
   const counts = () => {
     if (!centre) return;
-    for (const [kind, word] of [["lifts", "ανοιχτοί"], ["slopes", "ανοιχτές"]]) {
+    for (const [kind, word] of [["lifts", "ανοιχτοί"], ["slopes", "ανοιχτές"], ["services", "σε λειτουργία"]]) {
       const open = centre[kind].filter((i) => values[kind][i.id] === "open").length;
       $(kind + "-count").textContent = open + "/" + centre[kind].length + " " + word;
     }
@@ -277,7 +287,7 @@ const FORM_SCRIPT = `
       }
       const s = document.createElement("div"); s.className = "seg";
       row.append(name, s); box.appendChild(row);
-      seg(s, LABELS[kind === "lifts" ? "lift" : "slope"], () => values[kind][item.id], (v) => { values[kind][item.id] = v; });
+      seg(s, LABELS[{lifts: "lift", slopes: "slope", services: "service"}[kind]], () => values[kind][item.id], (v) => { values[kind][item.id] = v; });
     }
   };
 
@@ -286,12 +296,15 @@ const FORM_SCRIPT = `
     values.road = centre.road.status;
     for (const l of centre.lifts) values.lifts[l.id] = l.status;
     for (const s of centre.slopes) values.slopes[s.id] = s.status;
+    for (const s of centre.services) values.services[s.id] = s.status;
     const u = when(centre.updatedAt);
     $("updated").textContent = u ? "Ενημερώθηκε " + u : "Καμία ενημέρωση ακόμα.";
     seg(document.querySelector('[data-field=status]'), LABELS.status, () => values.status, (v) => { values.status = v; });
     seg(document.querySelector('[data-field=road]'), LABELS.road, () => values.road, (v) => { values.road = v; });
     renderItems("lifts", centre.lifts);
     renderItems("slopes", centre.slopes);
+    renderItems("services", centre.services);
+    $("services-card").hidden = centre.services.length === 0;
     for (const f of SNOW) $("snow-" + f).value = centre.snow?.[f] ?? "";
     $("note").value = centre.note ? centre.note.text : "";
     $("note-count").textContent = $("note").value.length;
@@ -342,7 +355,7 @@ const FORM_SCRIPT = `
     const pick = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v));
     const report = {
       status: values.status, road: values.road,
-      lifts: pick(values.lifts), slopes: pick(values.slopes),
+      lifts: pick(values.lifts), slopes: pick(values.slopes), services: pick(values.services),
       snow: Object.fromEntries(SNOW.map((f) => [f, $("snow-" + f).value])),
       note: $("note").value,
     };
@@ -376,6 +389,7 @@ export function docsPage(origin) {
     road: {status: "chains", changedAt: "2026-12-18T16:05:00.000Z"},
     lifts: [{id: "drag-lift", name: {el: "Συρόμενος", en: "Drag Lift"}, status: "open", changedAt: "2026-12-19T07:42:10.000Z"}],
     slopes: [{id: "main-slope", name: {el: "Κύρια πίστα", en: "Main Slope"}, difficulty: "red", status: "open", changedAt: "2026-12-19T07:42:10.000Z"}],
+    services: [{id: "chalet", name: {el: "Σαλέ", en: "Chalet"}, status: "open", changedAt: "2026-12-19T07:42:10.000Z"}],
     snow: {freshCm: 0, baseCm: 20, midCm: 30, topCm: 30, changedAt: "2026-12-19T07:42:10.000Z"},
     note: {text: "Ανοιχτά μέχρι την Κυριακή", changedAt: "2026-12-19T07:42:10.000Z"},
   }, null, 2);
@@ -395,6 +409,7 @@ Authorization: Bearer &lt;key&gt;</pre>
 <li><code>centre.status</code>: <code>open</code> | <code>closed</code></li>
 <li><code>road.status</code>: <code>open</code> | <code>chains</code> | <code>closed</code></li>
 <li><code>lifts[].status</code>, <code>slopes[].status</code>: <code>open</code> | <code>closed</code></li>
+<li><code>services</code>: each centre's own extras (e.g. chalet, sledges, snowmobile), empty if it has none; <code>services[].status</code>: <code>open</code> (running) | <code>closed</code></li>
 <li><code>slopes[].difficulty</code>: <code>green</code> | <code>blue</code> | <code>red</code> | <code>black</code></li>
 <li><code>snow</code>: in cm, <code>freshCm</code> (fresh snow), <code>baseCm</code>, <code>midCm</code>, <code>topCm</code> (depth at base, middle, top); each may be <code>null</code>. <code>snow</code> is <code>null</code> if none is set.</li>
 <li><code>note</code>: free text from the centre, at most 200 characters, or <code>null</code></li>

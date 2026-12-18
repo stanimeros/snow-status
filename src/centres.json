@@ -977,20 +977,28 @@
     ],
     "slopes": [
       {
-        "id": "clio",
+        "id": "clio-1",
         "name": {
-          "el": "Κλειώ",
-          "en": "Clio"
+          "el": "Κλειώ 1",
+          "en": "Clio 1"
         },
-        "difficulty": "black"
+        "difficulty": "blue"
       },
       {
-        "id": "erato",
+        "id": "clio-2",
         "name": {
-          "el": "Ερατώ",
-          "en": "Erato"
+          "el": "Κλειώ 2",
+          "en": "Clio 2"
         },
         "difficulty": "green"
+      },
+      {
+        "id": "clio-3",
+        "name": {
+          "el": "Κλειώ 3",
+          "en": "Clio 3"
+        },
+        "difficulty": "black"
       },
       {
         "id": "calliope",
@@ -1001,12 +1009,12 @@
         "difficulty": "red"
       },
       {
-        "id": "polyhymnia",
+        "id": "terpsichore",
         "name": {
-          "el": "Πολύμνια",
-          "en": "Polyhymnia"
+          "el": "Τερψιχόρη",
+          "en": "Terpsichore"
         },
-        "difficulty": "green"
+        "difficulty": "red"
       },
       {
         "id": "urania",
@@ -1017,34 +1025,66 @@
         "difficulty": "red"
       },
       {
-        "id": "terpsichore",
+        "id": "jumps",
         "name": {
-          "el": "Τερψιχόρη",
-          "en": "Terpsichore"
+          "el": "Άλματα",
+          "en": "Jumps"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "polyhymnia-1",
+        "name": {
+          "el": "Πολύμνια 1",
+          "en": "Polyhymnia 1"
         },
         "difficulty": "blue"
       },
       {
-        "id": "thalia-a",
+        "id": "polyhymnia-2",
         "name": {
-          "el": "Θάλεια Α",
-          "en": "Thalia A"
+          "el": "Πολύμνια 2",
+          "en": "Polyhymnia 2"
         },
-        "difficulty": "green"
+        "difficulty": "blue"
       },
       {
-        "id": "thalia-b",
+        "id": "polyhymnia-3",
         "name": {
-          "el": "Θάλεια Β",
-          "en": "Thalia B"
+          "el": "Πολύμνια 3",
+          "en": "Polyhymnia 3"
         },
-        "difficulty": "green"
+        "difficulty": "blue"
       },
       {
-        "id": "snowboard",
+        "id": "erato",
         "name": {
-          "el": "Snowboard",
-          "en": "Snowboard"
+          "el": "Ερατώ",
+          "en": "Erato"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "ares",
+        "name": {
+          "el": "Άρης",
+          "en": "Ares"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "hephaestus",
+        "name": {
+          "el": "Ήφαιστος",
+          "en": "Hephaestus"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "sled-run",
+        "name": {
+          "el": "Πίστα Ελκήθρων",
+          "en": "Sled Run"
         },
         "difficulty": "blue"
       }

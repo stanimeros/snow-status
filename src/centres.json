@@ -16,42 +16,42 @@
       {
         "id": "drag-lift-1",
         "name": {
-          "el": "Συρόμενος 1",
+          "el": "Συρόμενο 1",
           "en": "Drag Lift 1"
         }
       },
       {
         "id": "drag-lift-2",
         "name": {
-          "el": "Συρόμενος 2",
+          "el": "Συρόμενο 2",
           "en": "Drag Lift 2"
         }
       },
       {
         "id": "drag-lift-3",
         "name": {
-          "el": "Συρόμενος 3",
+          "el": "Συρόμενο 3",
           "en": "Drag Lift 3"
         }
       },
       {
         "id": "drag-lift-4",
         "name": {
-          "el": "Συρόμενος 4",
+          "el": "Συρόμενο 4",
           "en": "Drag Lift 4"
         }
       },
       {
         "id": "magic-carpet-1",
         "name": {
-          "el": "Μαγικό Χαλί 1",
+          "el": "Magic Carpet 1",
           "en": "Magic Carpet 1"
         }
       },
       {
         "id": "magic-carpet-2",
         "name": {
-          "el": "Μαγικό Χαλί 2",
+          "el": "Magic Carpet 2",
           "en": "Magic Carpet 2"
         }
       }
@@ -116,7 +116,7 @@
       {
         "id": "cross-country-trails",
         "name": {
-          "el": "Διαδρομές Αντοχής",
+          "el": "Πίστα Δρόμων Αντοχής",
           "en": "Cross-Country Trails"
         },
         "difficulty": "red"
@@ -124,8 +124,16 @@
       {
         "id": "beginners-slope",
         "name": {
-          "el": "Αρχαρίων",
+          "el": "Πίστα Αρχαρίων",
           "en": "Beginners' Slope"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "sledding-area",
+        "name": {
+          "el": "Χώρος για Έλκηθρο",
+          "en": "Sledding Area"
         },
         "difficulty": "green"
       }
@@ -1980,14 +1988,6 @@
         "difficulty": "black"
       },
       {
-        "id": "kentavron",
-        "name": {
-          "el": "Κενταύρων",
-          "en": "Kentavron"
-        },
-        "difficulty": "blue"
-      },
-      {
         "id": "beginners-slope-6",
         "name": {
           "el": "Αρχαρίων 6",
@@ -2001,7 +2001,7 @@
           "el": "Αρχαρίων 6α",
           "en": "Beginners' Slope 6a"
         },
-        "difficulty": "red"
+        "difficulty": "blue"
       },
       {
         "id": "cross-country-trails",

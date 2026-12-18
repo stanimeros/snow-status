@@ -272,132 +272,6 @@
     ]
   },
   {
-    "id": "vigla-pisoderi",
-    "name": {
-      "el": "Χιονοδρομικό Κέντρο Βίγλας-Πισοδερίου",
-      "en": "Vigla-Pisoderi Ski Center"
-    },
-    "lifts": [
-      {
-        "id": "upper-chairlift",
-        "name": {
-          "el": "Πάνω Καρέκλα",
-          "en": "Upper Chairlift"
-        }
-      },
-      {
-        "id": "lower-chairlift",
-        "name": {
-          "el": "Κάτω Καρέκλα",
-          "en": "Lower Chairlift"
-        }
-      },
-      {
-        "id": "ski-lift",
-        "name": {
-          "el": "Ski Lift",
-          "en": "Ski Lift"
-        }
-      },
-      {
-        "id": "baby-lift-1",
-        "name": {
-          "el": "Baby Lift 1",
-          "en": "Baby Lift 1"
-        }
-      },
-      {
-        "id": "baby-lift-2",
-        "name": {
-          "el": "Baby Lift 2",
-          "en": "Baby Lift 2"
-        }
-      }
-    ],
-    "slopes": [
-      {
-        "id": "race-slope",
-        "name": {
-          "el": "Αγωνιστική",
-          "en": "Race Slope"
-        },
-        "difficulty": "black"
-      },
-      {
-        "id": "hera",
-        "name": {
-          "el": "Ήρα",
-          "en": "Hera"
-        },
-        "difficulty": "red"
-      },
-      {
-        "id": "dionysus",
-        "name": {
-          "el": "Διόνυσος",
-          "en": "Dionysus"
-        },
-        "difficulty": "red"
-      },
-      {
-        "id": "oxia",
-        "name": {
-          "el": "Οξιά",
-          "en": "Oxia"
-        },
-        "difficulty": "red"
-      },
-      {
-        "id": "hermes",
-        "name": {
-          "el": "Ερμής",
-          "en": "Hermes"
-        },
-        "difficulty": "blue"
-      },
-      {
-        "id": "artemis",
-        "name": {
-          "el": "Άρτεμις",
-          "en": "Artemis"
-        },
-        "difficulty": "blue"
-      },
-      {
-        "id": "rhea",
-        "name": {
-          "el": "Ρέα",
-          "en": "Rhea"
-        },
-        "difficulty": "green"
-      },
-      {
-        "id": "heracles",
-        "name": {
-          "el": "Ηρακλής",
-          "en": "Heracles"
-        },
-        "difficulty": "green"
-      },
-      {
-        "id": "cronus",
-        "name": {
-          "el": "Κρόνος",
-          "en": "Cronus"
-        },
-        "difficulty": "green"
-      },
-      {
-        "id": "cross-country-trails",
-        "name": {
-          "el": "Δρόμοι Αντοχής",
-          "en": "Cross-Country Trails"
-        },
-        "difficulty": "green"
-      }
-    ]
-  },
-  {
     "id": "vasilitsa",
     "name": {
       "el": "Χιονοδρομικό Κέντρο Βασιλίτσας",
@@ -731,6 +605,132 @@
           "en": "Iraklis 2"
         },
         "difficulty": "red"
+      }
+    ]
+  },
+  {
+    "id": "vigla-pisoderi",
+    "name": {
+      "el": "Χιονοδρομικό Κέντρο Βίγλας-Πισοδερίου",
+      "en": "Vigla-Pisoderi Ski Center"
+    },
+    "lifts": [
+      {
+        "id": "upper-chairlift",
+        "name": {
+          "el": "Πάνω Καρέκλα",
+          "en": "Upper Chairlift"
+        }
+      },
+      {
+        "id": "lower-chairlift",
+        "name": {
+          "el": "Κάτω Καρέκλα",
+          "en": "Lower Chairlift"
+        }
+      },
+      {
+        "id": "ski-lift",
+        "name": {
+          "el": "Ski Lift",
+          "en": "Ski Lift"
+        }
+      },
+      {
+        "id": "baby-lift-1",
+        "name": {
+          "el": "Baby Lift 1",
+          "en": "Baby Lift 1"
+        }
+      },
+      {
+        "id": "baby-lift-2",
+        "name": {
+          "el": "Baby Lift 2",
+          "en": "Baby Lift 2"
+        }
+      }
+    ],
+    "slopes": [
+      {
+        "id": "race-slope",
+        "name": {
+          "el": "Αγωνιστική",
+          "en": "Race Slope"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "hera",
+        "name": {
+          "el": "Ήρα",
+          "en": "Hera"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "dionysus",
+        "name": {
+          "el": "Διόνυσος",
+          "en": "Dionysus"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "oxia",
+        "name": {
+          "el": "Οξιά",
+          "en": "Oxia"
+        },
+        "difficulty": "red"
+      },
+      {
+        "id": "hermes",
+        "name": {
+          "el": "Ερμής",
+          "en": "Hermes"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "artemis",
+        "name": {
+          "el": "Άρτεμις",
+          "en": "Artemis"
+        },
+        "difficulty": "blue"
+      },
+      {
+        "id": "rhea",
+        "name": {
+          "el": "Ρέα",
+          "en": "Rhea"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "heracles",
+        "name": {
+          "el": "Ηρακλής",
+          "en": "Heracles"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "cronus",
+        "name": {
+          "el": "Κρόνος",
+          "en": "Cronus"
+        },
+        "difficulty": "green"
+      },
+      {
+        "id": "cross-country-trails",
+        "name": {
+          "el": "Δρόμοι Αντοχής",
+          "en": "Cross-Country Trails"
+        },
+        "difficulty": "green"
       }
     ]
   },

@@ -2030,8 +2030,8 @@
       {
         "id": "alexandros",
         "name": {
-          "el": "Αλέξανδρος",
-          "en": "Alexandros"
+          "el": "Αλέξανδρος 1",
+          "en": "Alexandros 1"
         }
       },
       {
@@ -2088,6 +2088,13 @@
         "name": {
           "el": "Βέρης",
           "en": "Veris"
+        }
+      },
+      {
+        "id": "alexandros-2",
+        "name": {
+          "el": "Αλέξανδρος 2",
+          "en": "Alexandros 2"
         }
       }
     ],

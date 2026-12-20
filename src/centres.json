@@ -54,6 +54,13 @@
           "el": "Magic Carpet 2",
           "en": "Magic Carpet 2"
         }
+      },
+      {
+        "id": "mountain-coaster",
+        "name": {
+          "el": "Mountain Coaster",
+          "en": "Mountain Coaster"
+        }
       }
     ],
     "slopes": [

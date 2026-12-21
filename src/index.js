@@ -3,7 +3,8 @@
  * status, and every platform reads it with its own key.
  *
  * - /{centre}: the centre's fixed form link. The passcode (XXXX-XXXX) is typed
- *   on the page, never in the link, and kept in that browser.
+ *   on the page, never in the link, and kept in that browser. For now it
+ *   redirects to the Ski Greece form (FORMS_ON_SKI_GREECE).
  * - /v1/centres: every centre, read only, `Authorization: Bearer <key>`, one
  *   request per 5 minutes per key.
  * - /docs: how to use the API.
@@ -25,6 +26,15 @@ import TOUCH_ICON from "./assets/apple-touch-icon.png";
 const IMAGES = {"/logo-mark.png": LOGO, "/favicon-32.png": FAVICON, "/apple-touch-icon.png": TOUCH_ICON};
 
 const byId = new Map(CENTRES.map((c) => [c.id, c]));
+
+/**
+ * For now the forms live on Ski Greece (2026-12-22): /{centre} redirects to
+ * ski-greece.gr/update/{centre} (the centre ids are its slugs) and the form's
+ * save is refused, so nothing is saved here that nobody reads. False brings
+ * the form back.
+ */
+const FORMS_ON_SKI_GREECE = true;
+const SKI_GREECE_FORM = "https://ski-greece.gr/update/";
 
 /**
  * @param {unknown} body
@@ -221,6 +231,7 @@ export default {
 
     const form = /^\/api\/([a-z0-9-]+)$/.exec(path);
     if (form && method === "POST") {
+      if (FORMS_ON_SKI_GREECE) return json({error: "moved", url: SKI_GREECE_FORM + form[1]}, 410);
       const centre = byId.get(form[1]);
       return centre ? formApi(request, env, ctx, centre) : json({error: "not-found"}, 404);
     }
@@ -232,7 +243,10 @@ export default {
     if (path === "/") return html(homePage(CENTRES));
     if (path === "/docs") return html(docsPage(url.origin));
     const page = /^\/([a-z0-9-]+)$/.exec(path);
-    if (page && byId.has(page[1])) return html(centrePage(byId.get(page[1])));
+    if (page && byId.has(page[1])) {
+      if (FORMS_ON_SKI_GREECE) return Response.redirect(SKI_GREECE_FORM + page[1], 302);
+      return html(centrePage(byId.get(page[1])));
+    }
     return html(notFoundPage(), 404);
   },
 };

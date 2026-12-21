@@ -29,12 +29,12 @@ const byId = new Map(CENTRES.map((c) => [c.id, c]));
 
 /**
  * For now the forms live on Ski Greece (2026-12-22): /{centre} redirects to
- * ski-greece.gr/admin/update/{centre} (the centre ids are its slugs) and the form's
+ * ski-greece.gr/admin/ski-centers/{centre} (the centre ids are its slugs) and the form's
  * save is refused, so nothing is saved here that nobody reads. False brings
  * the form back.
  */
 const FORMS_ON_SKI_GREECE = true;
-const SKI_GREECE_FORM = "https://ski-greece.gr/admin/update/";
+const SKI_GREECE_FORM = "https://ski-greece.gr/admin/ski-centers/";
 
 /**
  * @param {unknown} body

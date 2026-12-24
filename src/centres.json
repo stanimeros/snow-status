@@ -944,6 +944,14 @@
           "en": "Slope B1"
         },
         "difficulty": "blue"
+      },
+      {
+        "id": "beginners",
+        "name": {
+          "el": "Αρχαρίων",
+          "en": "Beginners"
+        },
+        "difficulty": "green"
       }
     ]
   },

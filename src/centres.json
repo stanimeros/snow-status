@@ -782,15 +782,23 @@
       {
         "id": "central-slope",
         "name": {
-          "el": "Κεντρική πίστα",
+          "el": "Κεντρική Πίστα",
           "en": "Central Slope"
         },
         "difficulty": "red"
       },
       {
+        "id": "fofi",
+        "name": {
+          "el": "Φώφη",
+          "en": "Fofi"
+        },
+        "difficulty": "blue"
+      },
+      {
         "id": "beginners-slope",
         "name": {
-          "el": "Πίστα αρχαρίων",
+          "el": "Πίστα Αρχαρίων",
           "en": "Beginners' Slope"
         },
         "difficulty": "green"
@@ -1139,7 +1147,7 @@
       {
         "id": "main-slope",
         "name": {
-          "el": "Κύρια πίστα",
+          "el": "Κύρια Πίστα",
           "en": "Main Slope"
         },
         "difficulty": "red"
@@ -1147,7 +1155,7 @@
       {
         "id": "beginners-slope",
         "name": {
-          "el": "Πίστα αρχαρίων",
+          "el": "Πίστα Αρχαρίων",
           "en": "Beginners' Slope"
         },
         "difficulty": "green"
@@ -1248,6 +1256,22 @@
         "name": {
           "el": "Φοίβη",
           "en": "Phoebe"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "jocasta",
+        "name": {
+          "el": "Ιοκάστη",
+          "en": "Jocasta"
+        },
+        "difficulty": "black"
+      },
+      {
+        "id": "andromeda",
+        "name": {
+          "el": "Ανδρομέδα",
+          "en": "Andromeda"
         },
         "difficulty": "black"
       },
@@ -1354,6 +1378,13 @@
           "en": "Sledding"
         },
         "difficulty": "green"
+      },
+      {
+        "id": "snowpark",
+        "name": {
+          "el": "SnowPark",
+          "en": "SnowPark"
+        }
       }
     ]
   },
@@ -1384,6 +1415,13 @@
           "el": "Baby Lift",
           "en": "Baby Lift"
         }
+      },
+      {
+        "id": "magic-carpet",
+        "name": {
+          "el": "Ταινιοδιάδρομος",
+          "en": "Magic Carpet"
+        }
       }
     ],
     "slopes": [
@@ -1398,7 +1436,7 @@
       {
         "id": "beginners-slope",
         "name": {
-          "el": "Πίστα αρχαρίων",
+          "el": "Πίστα Αρχαρίων",
           "en": "Beginners' Slope"
         },
         "difficulty": "green"
@@ -1406,10 +1444,17 @@
       {
         "id": "cross-country-trails",
         "name": {
-          "el": "Πίστα αντοχής",
+          "el": "Πίστα Αντοχής",
           "en": "Cross-Country Trails"
         },
         "difficulty": "green"
+      },
+      {
+        "id": "dry-slope",
+        "name": {
+          "el": "Dry Slope",
+          "en": "Dry Slope"
+        }
       }
     ]
   },
@@ -2277,8 +2322,8 @@
       {
         "id": "disyron",
         "name": {
-          "el": "Δίσυρον",
-          "en": "Disyron"
+          "el": "Δύσυρον",
+          "en": "Dysyron"
         }
       },
       {
@@ -2305,7 +2350,7 @@
       {
         "id": "kalliroi-baby-lift-1",
         "name": {
-          "el": "Καλλιρόη Baby Lift 1",
+          "el": "Καλλιρρόη Baby Lift 1",
           "en": "Kalliroi Baby Lift 1"
         }
       },
@@ -2321,6 +2366,13 @@
         "name": {
           "el": "Συνδετικό Baby Lift 3",
           "en": "Connecting Baby Lift 3"
+        }
+      },
+      {
+        "id": "getas",
+        "name": {
+          "el": "Γέτας",
+          "en": "Getas"
         }
       }
     ],
@@ -2352,8 +2404,8 @@
       {
         "id": "dysoron-1",
         "name": {
-          "el": "Δύσωρον 1",
-          "en": "Dysoron 1"
+          "el": "Δύσυρον 1",
+          "en": "Dysyron 1"
         },
         "difficulty": "black"
       },
@@ -2432,8 +2484,8 @@
       {
         "id": "lycurgus",
         "name": {
-          "el": "Λυκούργος",
-          "en": "Lycurgus"
+          "el": "Λυκούργος 1",
+          "en": "Lycurgus 1"
         },
         "difficulty": "red"
       },
@@ -2488,7 +2540,7 @@
       {
         "id": "kalliroi",
         "name": {
-          "el": "Καλλιρόη",
+          "el": "Καλλιρρόη",
           "en": "Kalliroi"
         },
         "difficulty": "green"
